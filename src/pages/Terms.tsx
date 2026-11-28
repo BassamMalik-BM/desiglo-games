@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
-const CONTACT_URL = "https://desiglo.com/contact";
+const CONTACT_URL = "https://games.desiglo.com/contact";
 const PUBLISHER = "Bassam Malik";
 const GOVERNING_LAW = "[country and applicable state or province]"; // ← e.g. "Pakistan"
 

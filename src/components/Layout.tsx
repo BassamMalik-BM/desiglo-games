@@ -8,14 +8,35 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/games", label: "Games" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Support" },
 ];
+
+const titles: Record<string, string> = {
+  "/": "Games",
+  "/games": "All games",
+  "/about": "About",
+  "/contact": "Game Support & Privacy",
+};
 
 function Logo() {
   return (
-    <Link to="/" aria-label="Desiglo Games home" className="inline-flex items-center gap-2.5">
-      <img src={logo} alt="" aria-hidden="true" className="h-9 w-auto object-contain" />
-      <span className="text-lg font-semibold tracking-[-0.02em]">Desiglo</span>
-      <span className="rounded-md border border-[var(--line)] bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+    <Link
+      to="/"
+      aria-label="Desiglo Games home"
+      className="inline-flex items-center gap-2.5"
+    >
+      <img
+        src={logo}
+        alt=""
+        aria-hidden="true"
+        className="h-9 w-auto object-contain"
+      />
+
+      <span className="text-lg font-semibold tracking-[-0.02em]">
+        Desiglo
+      </span>
+
+      <span className="rounded-md border border-(--line) bg-(--accent-soft) px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-(--accent)">
         Games
       </span>
     </Link>
@@ -23,25 +44,39 @@ function Logo() {
 }
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "dark");
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme ?? "dark",
+  );
+
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
+
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("desiglo-theme", next); } catch { /* storage unavailable */ }
+
+    try {
+      localStorage.setItem("desiglo-theme", next);
+    } catch {
+      // Keep the theme usable when browser storage is unavailable.
+    }
+
     setTheme(next);
   };
+
   return (
     <button
+      type="button"
       onClick={toggle}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:text-[var(--ink)]"
+      className="grid h-10 w-10 place-items-center rounded-full border border-(--line) text-(--muted) transition hover:text-(--ink)"
     >
-      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      {theme === "dark" ? (
+        <Sun size={16} aria-hidden="true" />
+      ) : (
+        <Moon size={16} aria-hidden="true" />
+      )}
     </button>
   );
 }
-
-const titles: Record<string, string> = { "/": "Games", "/games": "All games", "/about": "About" };
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -50,53 +85,104 @@ export default function Layout() {
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
-    if (titles[pathname]) document.title = `${titles[pathname]} — Desiglo`;
+
+    if (titles[pathname]) {
+      document.title = `${titles[pathname]} - Desiglo Games`;
+    }
   }, [pathname]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-4 py-2 text-sm transition ${isActive ? "bg-[var(--accent)] text-white" : "text-[var(--muted)] hover:text-[var(--ink)]"}`;
+    `rounded-full px-4 py-2 text-sm transition ${
+      isActive
+        ? "bg-(--accent) text-white"
+        : "text-(--muted) hover:text-(--ink)"
+    }`;
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--page)_80%,transparent)] backdrop-blur-xl">
-        <div className="g-container flex h-[72px] items-center justify-between">
+      <header
+        className="sticky top-0 z-40 border-b border-(--line) backdrop-blur-xl"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--page) 80%, transparent)",
+        }}
+      >
+        <div className="g-container flex h-18 items-center justify-between">
           <Logo />
-          <nav className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1 md:flex">
-            {nav.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === "/"} className={linkClass}>{n.label}</NavLink>
+
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-1 rounded-full border border-(--line) bg-(--surface) p-1 md:flex"
+          >
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={linkClass}
+              >
+                {item.label}
+              </NavLink>
             ))}
           </nav>
+
           <div className="flex items-center gap-2">
             <ThemeToggle />
+
             <a
               href="https://desiglo.com"
-              className="hidden items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 py-2.5 text-sm font-medium text-[var(--page)] transition hover:opacity-90 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-(--ink) px-4 py-2.5 text-sm font-medium text-(--page) transition hover:opacity-90 sm:inline-flex"
             >
-              desiglo.com <ArrowUpRight size={15} />
+              desiglo.com
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+
             <button
-              className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] md:hidden"
-              onClick={() => setOpen((o) => !o)}
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full border border-(--line) md:hidden"
+              onClick={() => setOpen((current) => !current)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="mobile-navigation"
             >
-              {open ? <X size={18} /> : <Menu size={18} />}
+              {open ? (
+                <X size={18} aria-hidden="true" />
+              ) : (
+                <Menu size={18} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
+
         <AnimatePresence>
           {open && (
             <motion.nav
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-[var(--line)] md:hidden"
+              className="overflow-hidden border-t border-(--line) md:hidden"
             >
               <div className="g-container flex flex-col gap-1 py-4">
-                {nav.map((n) => (
-                  <NavLink key={n.to} to={n.to} end={n.to === "/"} className={linkClass}>{n.label}</NavLink>
+                {nav.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === "/"}
+                    className={linkClass}
+                  >
+                    {item.label}
+                  </NavLink>
                 ))}
-                <a href="https://desiglo.com" className="px-4 py-2 text-sm text-[var(--muted)]">desiglo.com ↗</a>
+
+                <a
+                  href="https://desiglo.com"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm text-(--muted)"
+                >
+                  desiglo.com
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
               </div>
             </motion.nav>
           )}
@@ -108,30 +194,72 @@ export default function Layout() {
           key={pathname}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{
+            duration: 0.4,
+            ease: [0.16, 1, 0.3, 1],
+          }}
         >
           <Outlet />
         </motion.div>
       </main>
 
-      <footer className="border-t border-[var(--line)]">
+      <footer className="border-t border-(--line)">
         <div className="g-container flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
           <div>
             <Logo />
-            <p className="mt-3 max-w-sm text-sm text-[var(--muted)]">Small games, made with the same care as our websites.</p>
+
+            <p className="mt-3 max-w-sm text-sm text-(--muted)">
+              Small games, made with the same care as our websites.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
-            {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-[var(--ink)]">{n.label}</Link>)}
-            <a href="https://desiglo.com" className="hover:text-[var(--ink)]">Desiglo studio ↗</a>
-            <a href="https://desiglo.com/contact" className="hover:text-[var(--ink)]">Contact ↗</a>
-          </div>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-(--muted)"
+          >
+            {nav.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="hover:text-(--ink)"
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <a
+              href="https://desiglo.com"
+              className="inline-flex items-center gap-1 hover:text-(--ink)"
+            >
+              Desiglo studio
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
-        <div className="g-container flex flex-col gap-3 border-t border-[var(--line)] py-5 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Desiglo. All rights reserved.</p>
+
+        <div className="g-container flex flex-col gap-3 border-t border-(--line) py-5 text-xs text-(--muted) sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} Desiglo. All rights reserved.
+          </p>
+
           <nav aria-label="Legal" className="flex items-center gap-3">
-            <Link to="/privacy" className="transition hover:text-[var(--ink)]">Privacy Policy</Link>
-            <span aria-hidden="true" className="text-[var(--line)]">|</span>
-            <Link to="/terms" className="transition hover:text-[var(--ink)]">Terms &amp; Conditions</Link>
+            <Link
+              to="/privacy"
+              className="transition hover:text-(--ink)"
+            >
+              Privacy Policy
+            </Link>
+
+            <span aria-hidden="true" className="text-(--line)">
+              |
+            </span>
+
+            <Link
+              to="/terms"
+              className="transition hover:text-(--ink)"
+            >
+              Terms &amp; Conditions
+            </Link>
           </nav>
         </div>
       </footer>
