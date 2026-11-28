@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 const CONTACT_URL = "https://desiglo.com/contact";
-const PUBLISHER = "[legal publisher name]"; // ← replace before publishing
+const PUBLISHER = "Bassam Malik";
 
 function ContactLink({ children = "our contact form" }: { children?: ReactNode }) {
   return (
@@ -10,19 +10,19 @@ function ContactLink({ children = "our contact form" }: { children?: ReactNode }
       href={CONTACT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-[var(--accent)] underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-0.5 font-medium text-(--accent) underline-offset-4 hover:underline"
     >
       {children}
-      <ArrowUpRight size={14} />
+      <ArrowUpRight size={14} aria-hidden="true" />
     </a>
   );
 }
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-[var(--line)] pt-10">
+    <section id={id} className="scroll-mt-28 border-t border-(--line) pt-10">
       <h2 className="text-2xl font-semibold tracking-[-0.03em]">{title}</h2>
-      <div className="mt-5 space-y-4 leading-7 text-[var(--muted)]">{children}</div>
+      <div className="mt-5 space-y-4 leading-7 text-(--muted)">{children}</div>
     </section>
   );
 }
@@ -30,7 +30,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Sub({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="pt-2">
-      <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">{title}</h3>
+      <h3 className="text-lg font-semibold tracking-[-0.02em] text-(--ink)">{title}</h3>
       <div className="mt-3 space-y-4">{children}</div>
     </div>
   );
@@ -41,7 +41,7 @@ function List({ items }: { items: ReactNode[] }) {
     <ul className="space-y-2.5">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-sm bg-[var(--accent)]" />
+          <span className="mt-2.75 h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)" />
           <span>{item}</span>
         </li>
       ))}
@@ -57,7 +57,7 @@ const toc = [
   ["ad-choices", "5. Advertising choices"],
   ["retention", "6. How long information is kept"],
   ["rights", "7. Your privacy rights"],
-  ["children", "8. Children’s privacy"],
+  ["children", "8. Children's privacy"],
   ["security", "9. Security and international processing"],
   ["games", "10. Game-specific information"],
   ["changes", "11. Changes to this policy"],
@@ -66,26 +66,26 @@ const toc = [
 
 export default function PrivacyPolicy() {
   useEffect(() => {
-    document.title = "Privacy Policy — Desiglo Games";
+    document.title = "Privacy Policy - Desiglo Games";
   }, []);
 
   return (
     <article className="g-container py-16 md:py-24">
       <header className="max-w-3xl">
         <span className="eyebrow">Legal</span>
-        <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1] tracking-[-0.05em]">
+        <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
           Privacy <span className="text-gradient">Policy</span>
         </h1>
-        <p className="mt-4 text-sm text-[var(--muted)]">Last updated: 27 November 2026</p>
-        <div className="mt-6 space-y-4 text-[17px] leading-8 text-[var(--muted)]">
+        <p className="mt-4 text-sm text-(--muted)">Last updated: 29 November 2026</p>
+        <div className="mt-6 space-y-4 text-[17px] leading-8 text-(--muted)">
           <p>
             Welcome to Desiglo Games. We make games for you to enjoy, and we want you to understand what happens
             to your information while you play.
           </p>
           <p>
-            This policy explains how <strong className="text-[var(--ink)]">{PUBLISHER}, operating as Desiglo Games</strong>,
+            This policy explains how <strong className="text-(--ink)">{PUBLISHER}, operating as Desiglo Games</strong>,
             handles information through our games that link to this policy and our website,{" "}
-            <strong className="text-[var(--ink)]">games.desiglo.com</strong>.
+            <strong className="text-(--ink)">games.desiglo.com</strong>.
           </p>
           <p>
             Different games may offer different features. A feature described here only applies when it is
@@ -101,12 +101,12 @@ export default function PrivacyPolicy() {
       <div className="mt-14 grid gap-12 lg:grid-cols-[260px_1fr]">
         {/* Table of contents */}
         <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-28 rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">On this page</p>
+          <div className="sticky top-28 rounded-[1.25rem] border border-(--line) bg-(--surface) p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--muted)">On this page</p>
             <ol className="mt-4 space-y-2.5 text-sm">
               {toc.map(([id, label]) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="text-[var(--muted)] transition hover:text-[var(--ink)]">
+                  <a href={`#${id}`} className="text-(--muted) transition hover:text-(--ink)">
                     {label}
                   </a>
                 </li>
@@ -125,16 +125,16 @@ export default function PrivacyPolicy() {
               </p>
               <p>
                 For games that save progress locally, we do not receive that progress simply because you play.
-                Your device’s backup settings may also affect whether saved information is backed up or restored.
+                Your device's backup settings may also affect whether saved information is backed up or restored.
               </p>
             </Sub>
             <Sub title="Advertising information">
               <p>
                 Games supported by advertising use services such as{" "}
-                <strong className="text-[var(--ink)]">Google AdMob</strong> to display ads, including optional
+                <strong className="text-(--ink)">Google AdMob</strong> to display ads, including optional
                 rewarded ads.
               </p>
-              <p>Google’s advertising software may collect and process:</p>
+              <p>Google's advertising software may collect and process:</p>
               <List
                 items={[
                   "Your IP address, which can indicate your approximate location.",
@@ -154,9 +154,9 @@ export default function PrivacyPolicy() {
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[var(--accent)] underline-offset-4 hover:underline"
+                  className="font-medium text-(--accent) underline-offset-4 hover:underline"
                 >
-                  Google’s Privacy Policy
+                  Google's Privacy Policy
                 </a>
                 .
               </p>
@@ -196,6 +196,14 @@ export default function PrivacyPolicy() {
               transaction information, such as a product identifier, purchase status, or purchase token, to provide
               an item, restore a purchase, or prevent fraud.
             </p>
+            <p>
+              Glass Blast uses Google Play Billing and a purchase-verification service hosted on Supabase.
+              The game sends the product identifier, purchase token, and an installation-specific identifier
+              to this service to check the purchase with Google Play, deliver or restore items, and prevent
+              duplicate rewards. The service keeps a receipt record containing hashed purchase and
+              installation identifiers, the product identifier, and completion status. Purchase tokens are
+              also stored locally while a purchase needs to be completed or recovered.
+            </p>
             <p>This section does not mean every Desiglo game offers purchases.</p>
           </Section>
 
@@ -228,13 +236,17 @@ export default function PrivacyPolicy() {
           <Section id="ad-choices" title="5. Advertising choices">
             <p>Where required, we ask for your privacy choices before requesting ads.</p>
             <p>
-              If available in your game, you can reopen <strong className="text-[var(--ink)]">Ad privacy choices</strong>{" "}
-              in Settings to review or change those choices. You can also use your device’s privacy settings to
+              If available in your game, you can reopen <strong className="text-(--ink)">Ad privacy choices</strong>{" "}
+              in Settings to review or change those choices. You can also use your device's privacy settings to
               manage its advertising identifier.
             </p>
             <p>
               Choosing non-personalized ads does not necessarily stop all information processing. Some information
               may still be used to deliver ads, measure performance, or prevent fraud.
+            </p>
+            <p>
+              Ad privacy forms vary by region and age settings. If no form appears, it may not be available
+              for your region or applicable to your current settings, or the service may be temporarily unavailable.
             </p>
             <p>Rewarded ads are optional. The game explains the reward before you choose to watch.</p>
           </Section>
@@ -247,6 +259,12 @@ export default function PrivacyPolicy() {
             <p>
               We keep support correspondence only as long as reasonably needed to resolve requests, maintain
               necessary records, and meet legal obligations.
+            </p>
+            <p>
+              Purchase-verification records are kept as needed to provide purchased items, restore eligible
+              purchases, prevent duplicate delivery and fraud, and meet applicable obligations. Uninstalling
+              the game does not automatically remove these server-side records. You can contact us to request
+              deletion; some records may need to be retained for these purposes.
             </p>
             <p>
               Advertising providers, app stores, and other independent services keep information according to their
@@ -266,27 +284,44 @@ export default function PrivacyPolicy() {
             <p>
               If information exists only on your device, we may be unable to access it remotely. We can explain how
               to remove it yourself. For information held independently by Google or your app store, you may also
-              need to use that provider’s privacy controls.
+              need to use that provider's privacy controls.
             </p>
             <p>Where applicable, you can raise a concern with your local data protection authority.</p>
           </Section>
 
-          <Section id="children" title="8. Children’s privacy">
-            {/* ← Replace this paragraph before publishing: say who your games are for and what protections you use */}
-            <p className="rounded-xl border border-dashed border-[var(--line)] p-4">
-              [Before publishing, specify whether your games are intended for children, a general audience, or an
-              older audience, and describe the protections actually implemented.]
+          <Section id="children" title="8. Children's privacy">
+            <p>
+              Glass Blast offers an age-group selection before requesting ads. It asks for an age band,
+              not a date of birth. The selected age band is stored on the device and is used to choose
+              the advertising protections sent to Google. If device storage is unavailable, the choice
+              is kept for the current session.
             </p>
             <p>
-              A game’s age rating describes its content; it does not by itself explain how information is handled.
+              In the current version, players who select an age group under 18, choose "Prefer not to say",
+              or whose age is unknown receive the protected advertising configuration. The game requests
+              child-directed and under-age-of-consent treatment from Google AdMob and requests ads with
+              Google's General content rating. The game requests non-personalized ads for all players.
+            </p>
+            <p>
+              These settings do not mean that advertising involves no data processing. Google may still
+              process information needed to deliver ads, maintain security, and prevent fraud, as described
+              in the advertising section above. Ad privacy forms are not shown in the game's protected-age
+              mode; their availability for other players also depends on Google's consent requirements
+              and the player's region.
+            </p>
+            <p>
+              Glass Blast does not require a player account or ask children to provide their name, email
+              address, or date of birth to play. Purchases are handled by Google Play. Parents and guardians
+              can use Google Play's purchase authentication and parental controls to manage purchases.
             </p>
             <p>
               If a parent or guardian believes a child has provided personal information to us inappropriately,
-              please contact us through <ContactLink /> so we can investigate and take appropriate action.
+              please contact us through <ContactLink /> so we can investigate and take appropriate action,
+              including deletion where appropriate. Please do not include unnecessary information about the child.
             </p>
             <p>
-              Any game intended for children will need privacy information and advertising settings appropriate to
-              its audience.
+              A game's content rating is separate from its privacy settings. Other Desiglo games may have
+              different audiences; their applicable privacy information will describe their own practices.
             </p>
           </Section>
 
@@ -307,6 +342,8 @@ export default function PrivacyPolicy() {
                 items={[
                   "Game progress, scores, coins, customization choices, and gameplay preferences are saved locally on your device.",
                   "You do not need a Desiglo account to play.",
+                  "An age-group choice is stored locally to select advertising protections; no date of birth is requested.",
+                  "Google Play processes payments, and a Supabase-hosted service verifies purchases and records delivery status.",
                   "The game uses Google AdMob for banner and optional rewarded advertising.",
                   "Advertising software may process the information described in the advertising section above.",
                   "The game does not request access to your contacts, microphone, photos, or precise GPS location.",
@@ -320,7 +357,7 @@ export default function PrivacyPolicy() {
             <p>
               We may update this policy when our games, services, or privacy practices change. The latest version
               will remain available at{" "}
-              <strong className="text-[var(--ink)]">https://games.desiglo.com/privacy</strong>.
+              <strong className="text-(--ink)">https://games.desiglo.com/privacy</strong>.
             </p>
             <p>
               We will update the date at the top and provide additional notice or request consent when required.
@@ -330,20 +367,20 @@ export default function PrivacyPolicy() {
 
           <Section id="contact" title="12. Contact us">
             <p>For privacy questions, concerns, or requests:</p>
-            <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-6">
+            <div className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-6">
               <dl className="space-y-3">
                 <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                  <dt className="w-28 shrink-0 text-sm font-semibold text-[var(--ink)]">Operator</dt>
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">Operator</dt>
                   <dd>{PUBLISHER}, operating as Desiglo Games</dd>
                 </div>
                 <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                  <dt className="w-28 shrink-0 text-sm font-semibold text-[var(--ink)]">Contact</dt>
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">Contact</dt>
                   <dd><ContactLink>Desiglo contact form</ContactLink></dd>
                 </div>
                 <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                  <dt className="w-28 shrink-0 text-sm font-semibold text-[var(--ink)]">Website</dt>
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">Website</dt>
                   <dd>
-                    <a href="https://games.desiglo.com" className="text-[var(--accent)] underline-offset-4 hover:underline">
+                    <a href="https://games.desiglo.com" className="text-(--accent) underline-offset-4 hover:underline">
                       https://games.desiglo.com
                     </a>
                   </dd>
@@ -353,9 +390,9 @@ export default function PrivacyPolicy() {
                 href={CONTACT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-hover)]"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-(--accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--accent-hover)"
               >
-                Open the contact form <ArrowUpRight size={16} />
+                Open the contact form <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </Section>

@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 const CONTACT_URL = "https://desiglo.com/contact";
-const PUBLISHER = "[legal publisher name]"; // ← replace before publishing
+const PUBLISHER = "Bassam Malik";
 const GOVERNING_LAW = "[country and applicable state or province]"; // ← e.g. "Pakistan"
-const ADDRESS = "[business contact address]"; // ← replace before publishing
 
 function ContactLink({ children = "our contact form" }: { children?: ReactNode }) {
   return (
@@ -43,7 +42,7 @@ function List({ items }: { items: ReactNode[] }) {
     <ul className="space-y-2.5">
       {items.map((item, i) => (
         <li key={i} className="flex gap-3">
-          <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)" />
+          <span className="mt-2.75 h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)" />
           <span>{item}</span>
         </li>
       ))}
@@ -72,25 +71,25 @@ const toc = [
 
 export default function Terms() {
   useEffect(() => {
-    document.title = "Terms and Conditions — Desiglo Games";
+    document.title = "Terms and Conditions - Desiglo Games";
   }, []);
 
   return (
     <article className="g-container py-16 md:py-24">
       <header className="max-w-3xl">
         <span className="eyebrow">Legal</span>
-        <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1] tracking-[-0.05em]">
+        <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
           Terms and <span className="text-gradient">Conditions</span>
         </h1>
         <p className="mt-4 text-sm text-(--muted)">Last updated: 27 November 2026</p>
-        <div className="mt-6 space-y-4 text-[17px] leading-8 text-(--muted)">
+        <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
           <p>
             Welcome to Desiglo Games! These terms explain the rules for using our games and website, including how
             virtual items, advertising, and purchases work.
           </p>
           <p>
-            Our services are provided by <B>{PUBLISHER}, operating as Desiglo Games</B> (“Desiglo Games,” “we,” “us,”
-            or “our”).
+            Our services are provided by <B>{PUBLISHER}, operating as Desiglo Games</B> (&quot;Desiglo Games,&quot; &quot;we,&quot; &quot;us,&quot;
+            or &quot;our&quot;).
           </p>
           <p>
             These terms apply to <B>games.desiglo.com</B> and any Desiglo game that links to them, including{" "}
@@ -106,7 +105,7 @@ export default function Terms() {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[260px_1fr]">
         <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-28 rounded-[20px] border border-(--line) bg-(--surface) p-5">
+          <div className="sticky top-28 rounded-[1.25rem] border border-(--line) bg-(--surface) p-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--muted)">On this page</p>
             <ol className="mt-4 space-y-2.5 text-sm">
               {toc.map(([id, label]) => (
@@ -180,7 +179,7 @@ export default function Terms() {
             </p>
             <p>
               Purchasing a virtual item gives you permission to use it within the game, rather than ownership of the
-              game’s underlying software or artwork.
+              game's underlying software or artwork.
             </p>
             <p>
               We may adjust gameplay balance and reward systems. If a change materially affects purchased content, we
@@ -194,17 +193,17 @@ export default function Terms() {
               payment.
             </p>
             <p>
-              Purchases made through an app store are also subject to that store’s payment terms. Only make purchases
+              Purchases made through an app store are also subject to that store's payment terms. Only make purchases
               using a payment method you are authorized to use.
             </p>
             <p>
-              Refund eligibility depends on the purchase, the store’s policies, and applicable law. These terms do not
+              Refund eligibility depends on the purchase, the store's policies, and applicable law. These terms do not
               make every purchase non-refundable or remove your rights when content is faulty, unavailable, or not as
               described.
             </p>
             <p>
               For purchases through Google Play, see{" "}
-              <ExtLink href="https://support.google.com/googleplay/answer/2479637">Google Play’s refund policy</ExtLink>.
+              <ExtLink href="https://support.google.com/googleplay/answer/2479637">Google Play's refund policy</ExtLink>.
             </p>
             <p>
               If an item is not delivered or does not work, contact us through <ContactLink /> with the game name and
@@ -230,7 +229,7 @@ export default function Terms() {
             </p>
             <p>
               An advertisement is not our endorsement of the advertised product. Any purchase or interaction with an
-              advertiser is subject to that provider’s terms.
+              advertiser is subject to that provider's terms.
             </p>
           </Section>
 
@@ -245,7 +244,7 @@ export default function Terms() {
             </p>
             <p>
               This permission does not grant rights to third-party music, advertisements, or other content that we
-              cannot license on someone else’s behalf.
+              cannot license on someone else's behalf.
             </p>
           </Section>
 
@@ -311,10 +310,6 @@ export default function Terms() {
 
           <Section id="law" title="12. Applicable law and resolving concerns">
             <p>
-              These terms are governed by the laws of <B>{GOVERNING_LAW}</B>, subject to any mandatory protections that
-              apply where you live.
-            </p>
-            <p>
               Please contact us first through <ContactLink /> if you have a concern so we can try to resolve it. This
               does not prevent you from contacting a consumer protection authority or bringing a claim before a court
               that has jurisdiction.
@@ -336,12 +331,11 @@ export default function Terms() {
 
           <Section id="contact" title="14. Contact us">
             <p>For support or questions about these terms:</p>
-            <div className="rounded-[20px] border border-(--line) bg-(--surface) p-6">
+            <div className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-6">
               <dl className="space-y-3">
                 {[
                   ["Operator", <>{PUBLISHER}, operating as Desiglo Games</>],
                   ["Contact", <ContactLink>Desiglo contact form</ContactLink>],
-                  ["Address", ADDRESS],
                   [
                     "Website",
                     <a href="https://games.desiglo.com" className="text-(--accent) underline-offset-4 hover:underline">
