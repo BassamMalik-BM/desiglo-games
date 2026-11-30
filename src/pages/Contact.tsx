@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const FORM_ENDPOINT = "https://formspree.io/f/mqpqoyzy";
@@ -7,8 +7,10 @@ const fieldClass =
   "mt-2 w-full rounded-xl border border-(--line) bg-(--page) px-4 py-3 text-base text-(--ink) placeholder:text-(--muted) focus:border-(--accent)";
 
 export default function Contact() {
+  const [requestType, setRequestType] = useState("");
+  const isDeletion = requestType === "Data deletion";
   useEffect(() => {
-    document.title = "Game Support & Privacy - Desiglo Games";
+    document.title = "Support & Data Deletion - Desiglo Games";
   }, []);
 
   return (
@@ -25,6 +27,88 @@ export default function Contact() {
           Send us a message using the form below.
         </p>
       </div>
+
+      <section
+        id="data-deletion"
+        aria-labelledby="deletion-heading"
+        className="mt-10 rounded-2xl border border-(--line) bg-(--surface) p-6 sm:p-8"
+      >
+        <h2 id="deletion-heading" className="text-2xl font-semibold">
+          Request deletion of your Glass Blast data
+        </h2>
+        <p className="mt-3 leading-7 text-(--muted)">
+          Desiglo Games accepts data deletion requests without a game account.
+          You can also contact us as a parent or guardian on behalf of your child.
+        </p>
+        <ol className="mt-4 list-decimal space-y-2 pl-6 leading-7 text-(--muted)">
+          <li>Select “Data deletion request” in the form below.</li>
+          <li>Provide an email address where we can reply and select your game.</li>
+          <li>
+            Describe which information you want deleted. Do not include passwords,
+            reviewer access codes or payment card details.
+          </li>
+          <li>
+            Submit the form. We may request limited information to verify that
+            the records belong to you before deleting them.
+          </li>
+        </ol>
+        <p className="mt-4 leading-7 text-(--muted)">
+          We aim to complete verified deletion requests within 30 days. If more
+          time is needed, we will explain why and provide an expected completion date.
+          Submitting this form does not immediately erase your data.
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 className="text-lg font-semibold">What we delete</h3>
+            <p className="mt-2 leading-7 text-(--muted)">
+              We delete support messages, contact information and other records
+              we can identify as yours and no longer need to retain. This includes
+              copies we control in Formspree, email and our database. Routine
+              support messages are deleted within 90 days after the issue is
+              resolved. The correspondence needed to complete your deletion
+              request is also deleted within 90 days after the request is closed.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Purchase records and exceptions</h3>
+            <p className="mt-2 leading-7 text-(--muted)">
+              We retain minimum purchase-verification records while needed to
+              support active purchases, restoration and duplicate-delivery
+              protection. When you request deletion, we review these records and
+              explain any effect on restoration before proceeding. If specific
+              records must remain for fraud prevention or a legal obligation,
+              we explain which records, the reason and the applicable retention
+              period in our response. These records are deleted when that need ends.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Data stored on your device</h3>
+            <p className="mt-2 leading-7 text-(--muted)">
+              Your local name, avatar, frame, scores and progress can be removed
+              through Android Settings → Apps → Glass Blast → Storage →
+              Clear storage (wording varies by device). This resets local game
+              data and cannot be undone through this form. We cannot remotely
+              erase data stored only on your device.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Google and other providers</h3>
+            <p className="mt-2 leading-7 text-(--muted)">
+              Deleting our records does not delete Google Play’s own transaction
+              records or data independently controlled by Google or other
+              providers. Those providers handle requests for their own records
+              under their privacy policies. See our Privacy Policy for details.
+            </p>
+          </div>
+        </div>
+        <a
+          href="#contact-form"
+          onClick={() => setRequestType("Data deletion")}
+          className="mt-6 inline-block font-semibold text-(--accent) underline underline-offset-4"
+        >
+          Start a data deletion request
+        </a>
+      </section>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_2fr]">
         <aside className="space-y-6">
@@ -53,6 +137,7 @@ export default function Contact() {
         </aside>
 
         <form
+          id="contact-form"
           action={FORM_ENDPOINT}
           method="POST"
           className="space-y-6 rounded-2xl border border-(--line) bg-(--surface) p-6 sm:p-8"
@@ -60,7 +145,7 @@ export default function Contact() {
           <input
             type="hidden"
             name="_subject"
-            value="Desiglo Games support or privacy request"
+            value={isDeletion ? "Glass Blast data deletion request" : "Desiglo Games support or privacy request"}
           />
 
           <input
@@ -112,7 +197,8 @@ export default function Contact() {
             <select
               id="request-type"
               name="request_type"
-              defaultValue=""
+              value={requestType}
+              onChange={(event) => setRequestType(event.target.value)}
               required
               className={fieldClass}
             >
@@ -161,7 +247,7 @@ export default function Contact() {
               required
               rows={7}
               maxLength={5000}
-              placeholder="Tell us what you need help with."
+              placeholder={isDeletion ? "Describe the information you want deleted. Do not include passwords or payment card details." : "Tell us what you need help with."}
               className={`${fieldClass} resize-y`}
             />
           </div>
@@ -182,7 +268,7 @@ export default function Contact() {
             type="submit"
             className="w-full rounded-full bg-(--accent) px-6 py-3.5 font-semibold text-white transition hover:bg-(--accent-hover) sm:w-auto"
           >
-            Send message
+            {isDeletion ? "Send deletion request" : "Send message"}
           </button>
 
           <p className="text-sm text-(--muted)">
