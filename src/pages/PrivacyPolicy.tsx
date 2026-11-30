@@ -109,7 +109,7 @@ export default function PrivacyPolicy() {
         </h1>
 
         <p className="mt-4 text-sm text-(--muted)">
-          Last updated: 29 November 2026
+          Last updated: 1 December 2026
         </p>
 
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
@@ -181,6 +181,47 @@ export default function PrivacyPolicy() {
                 that progress simply because you play. Your device's
                 backup settings may also affect whether saved information
                 is backed up or restored.
+              </p>
+            </Sub>
+
+            <Sub title="Optional profile names and reviewer access">
+              <p>
+                Glass Blast lets you choose an optional display name. You
+                can keep the default name and play without entering your
+                real name. Your saved display name, avatar, and frame are
+                stored on your device; this does not create an online
+                account or a public player directory.
+              </p>
+
+              <p>
+                When you save a non-empty display name, the game sends a
+                hashed version of that name to our Supabase-hosted access
+                service to check whether it matches an authorized reviewer
+                name. The name itself is not sent in plain text in this
+                check. Hashing does not necessarily make information
+                anonymous, particularly when a name can be guessed. The
+                service also processes the connection's IP address and
+                uses a hashed IP-based identifier, a time bucket, and an
+                attempt count to limit repeated requests and prevent abuse.
+              </p>
+
+              <p>
+                If reviewer access is requested, the service receives the
+                name hash and the access code entered to verify permission.
+                After successful verification, the game stores a signed
+                access pass in session storage on the device and sends it
+                to the service when revalidating access. The game does not
+                save the entered access code. Reviewer progress is kept
+                separate from normal player progress.
+              </p>
+
+              <p>
+                Our access-service code does not write submitted name
+                hashes or entered codes to its database or application
+                logs. Hosting infrastructure may process technical request
+                information for delivery, security, and troubleshooting.
+                Reviewer access is optional and is not needed for normal
+                gameplay.
               </p>
             </Sub>
 
@@ -322,6 +363,7 @@ export default function PrivacyPolicy() {
                 "Save game progress and preferences.",
                 "Provide ads and award earned in-game rewards.",
                 "Process or restore supported purchases.",
+                "Check authorized reviewer access and protect that service against repeated or abusive requests.",
                 "Respond to support and privacy requests.",
                 "Diagnose problems and protect our services against misuse.",
                 "Meet applicable legal obligations.",
@@ -331,7 +373,8 @@ export default function PrivacyPolicy() {
             <p>
               Information may be processed by service providers that
               support these functions, including advertising providers,
-              app stores, website hosting providers, form-processing
+              app stores, backend hosting providers such as Supabase,
+              website hosting providers, form-processing
               providers such as Formspree, and email providers.
             </p>
 
@@ -406,6 +449,27 @@ export default function PrivacyPolicy() {
             </p>
 
             <p>
+              Profile names remain on the device until changed or removed
+              with the app's local data. Reviewer passes are held in session
+              storage and are removed when you use Exit in reviewer mode
+              or when that session storage is cleared. A pass is also
+              rejected on revalidation if the reviewer credentials have
+              changed.
+            </p>
+
+            <p>
+              The access service stores rate-limit records containing a
+              hashed IP-based identifier, a minute bucket, and an attempt
+              count. When a new rate-limit check runs, records whose minute
+              bucket is more than two minutes behind the current minute
+              bucket are deleted. Cleanup is triggered by requests rather
+              than a timer, so records can remain longer when no further
+              checks occur. This cleanup does not delete separate hosting
+              logs, which are subject to the hosting provider's retention
+              settings and policies.
+            </p>
+
+            <p>
               Advertising providers, app stores, and other independent
               services keep information according to their own policies.
               Removing a game does not automatically delete information
@@ -472,9 +536,12 @@ export default function PrivacyPolicy() {
             </p>
 
             <p>
-              Glass Blast does not require a player account or ask
-              children to provide their name, email address, or date of
-              birth to play. Purchases are handled by Google Play.
+              Glass Blast does not require a player account, real name,
+              email address, or date of birth to play. The profile name is
+              optional; children can keep the default name or use a nickname
+              that does not identify them. Saving a non-empty profile name
+              involves the access-service processing described in Section
+              1, including for children. Purchases are handled by Google Play.
               Parents and guardians can use Google Play's purchase
               authentication and parental controls to manage purchases.
             </p>
@@ -520,6 +587,8 @@ export default function PrivacyPolicy() {
                 items={[
                   "Game progress, scores, coins, customization choices, and gameplay preferences are saved locally on your device.",
                   "You do not need a Desiglo account to play.",
+                  "Optional display names, avatars, and frames are stored locally. Saving a non-empty display name sends a name hash to a Supabase-hosted access service, which also processes connection information for security and rate limiting.",
+                  "Authorized reviewer access uses a signed pass held in session storage and checked by the access service; it does not create a normal player account.",
                   "An age-group choice is stored locally to select advertising protections; no date of birth is requested.",
                   "Google Play processes payments, and a Supabase-hosted service verifies purchases and records delivery status.",
                   "The game uses Google AdMob for banner and optional rewarded advertising.",
