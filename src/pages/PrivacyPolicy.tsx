@@ -4,40 +4,81 @@ import { ArrowUpRight } from "lucide-react";
 const CONTACT_URL = "https://games.desiglo.com/contact";
 const PUBLISHER = "Bassam Malik";
 
+const CONTACT_EMAIL = "contact@desiglo.com";
+const linkStyle =
+  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere] hover:decoration-current";
+
+function EmailLink() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className={linkStyle}>
+      {CONTACT_EMAIL}
+    </a>
+  );
+}
+
 function ContactLink({
   children = "our contact form",
+  deletion = false,
 }: {
   children?: ReactNode;
+  deletion?: boolean;
 }) {
   return (
     <a
-      href={CONTACT_URL}
+      href={deletion ? `${CONTACT_URL}#data-deletion` : CONTACT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-(--accent) underline-offset-4 hover:underline"
+      className={linkStyle}
     >
       {children}
-      <ArrowUpRight size={14} aria-hidden="true" />
+      <ArrowUpRight className="ml-0.5 inline" size={14} aria-hidden="true" />
     </a>
+  );
+}
+
+const sections = {
+  playing: "1. Information used when you play",
+  website: "2. Website and support",
+  purchases: "3. Purchases",
+  "use-sharing": "4. How we use and share information",
+  "ad-choices": "5. Analytics and advertising choices",
+  retention: "6. How long we keep information",
+  rights: "7. Account deletion and privacy rights",
+  children: "8. Children’s privacy",
+  security: "9. Security and international processing",
+  games: "10. Glass Blast privacy settings",
+  changes: "11. Changes to this policy",
+  contact: "12. Contact us",
+};
+
+function Contents() {
+  return (
+    <ol className="mt-4 space-y-2.5 text-sm">
+      {Object.entries(sections).map(([id, title]) => (
+        <li key={id}>
+          <a
+            href={`#${id}`}
+            className="block py-1 text-(--muted) transition hover:text-(--ink) lg:py-0"
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 }
 
 function Section({
   id,
-  title,
   children,
 }: {
-  id: string;
-  title: string;
+  id: keyof typeof sections;
   children: ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className="scroll-mt-28 border-t border-(--line) pt-10"
-    >
+    <section id={id} className="scroll-mt-28 border-t border-(--line) pt-10">
       <h2 className="text-2xl font-semibold tracking-[-0.03em]">
-        {title}
+        {sections[id]}
       </h2>
       <div className="mt-5 space-y-4 leading-7 text-(--muted)">
         {children}
@@ -72,27 +113,12 @@ function List({ items }: { items: ReactNode[] }) {
             aria-hidden="true"
             className="mt-2.75 h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)"
           />
-          <span>{item}</span>
+          <span className="min-w-0">{item}</span>
         </li>
       ))}
     </ul>
   );
 }
-
-const toc = [
-  ["playing", "1. Information used when you play"],
-  ["website", "2. Our website"],
-  ["purchases", "3. Purchases"],
-  ["use-sharing", "4. How information is used and shared"],
-  ["ad-choices", "5. Advertising choices"],
-  ["retention", "6. How long information is kept"],
-  ["rights", "7. Your privacy rights"],
-  ["children", "8. Children's privacy"],
-  ["security", "9. Security and international processing"],
-  ["games", "10. Game-specific information"],
-  ["changes", "11. Changes to this policy"],
-  ["contact", "12. Contact us"],
-];
 
 export default function PrivacyPolicy() {
   useEffect(() => {
@@ -103,528 +129,477 @@ export default function PrivacyPolicy() {
     <article className="g-container py-16 md:py-24">
       <header className="max-w-3xl">
         <span className="eyebrow">Legal</span>
-
         <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-tighter">
           Privacy <span className="text-gradient">Policy</span>
         </h1>
-
         <p className="mt-4 text-sm text-(--muted)">
-          Last updated: 1 December 2026
+          Last updated <time dateTime="2026-12-22">22 December 2026</time>
         </p>
 
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
           <p>
-            Welcome to Desiglo Games. We make games for you to enjoy, and
-            we want you to understand what happens to your information
-            while you play.
-          </p>
-
-          <p>
             This policy explains how{" "}
-            <strong className="text-(--ink)">
-              {PUBLISHER}, operating as Desiglo Games
-            </strong>
-            , handles information through our games that link to this
-            policy and our website,{" "}
-            <strong className="text-(--ink)">games.desiglo.com</strong>.
+            <strong className="text-(--ink)">{PUBLISHER}, operating as Desiglo Games</strong>,
+            handles your information on games.desiglo.com and in our games
+            that link to this policy, including Glass Blast: Block Puzzle.
           </p>
-
           <p>
-            Different games may offer different features. A feature
-            described here only applies when it is available in the game
-            you use. If a game handles information differently, we will
-            explain those differences in the game-specific section below
-            or provide a separate notice.
+            You can play Glass Blast without signing in with Google. When
+            you’re online, the game can create a guest profile and post
+            your scores to public leaderboards. Game analytics is optional
+            and off by default in the public Android version.
           </p>
-
           <p>
-            For privacy questions or requests, please reach us through{" "}
-            <ContactLink />.
+            For privacy questions, email <EmailLink /> or use <ContactLink />.
           </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-base">
+            <a className={linkStyle} href="#account-deletion">
+              Delete your account and data
+            </a>
+            <a className={linkStyle} href="#ad-choices">
+              Manage analytics and ads
+            </a>
+          </div>
         </div>
       </header>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[260px_1fr]">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-28 rounded-[1.25rem] border border-(--line) bg-(--surface) p-5">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+        <nav aria-label="On this page">
+          <details className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-5 lg:hidden">
+            <summary className="cursor-pointer text-sm font-semibold">
+              On this page
+            </summary>
+            <Contents />
+          </details>
+          <div className="sticky top-28 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-[1.25rem] border border-(--line) bg-(--surface) p-5 lg:block">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-(--muted)">
               On this page
             </p>
-
-            <ol className="mt-4 space-y-2.5 text-sm">
-              {toc.map(([id, label]) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className="text-(--muted) transition hover:text-(--ink)"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <Contents />
           </div>
         </nav>
 
-        <div className="max-w-3xl space-y-12">
-          <Section id="playing" title="1. Information used when you play">
-            <Sub title="Game progress and preferences">
+        <div className="min-w-0 max-w-3xl space-y-12">
+          <Section id="playing">
+            <Sub title="Progress on your device">
               <p>
-                Our games may save information such as your scores,
-                progress, coins, unlocked items, selected themes, sound
-                settings, and reward history on your device. This helps
-                the game remember where you left off.
-              </p>
-
-              <p>
-                For games that save progress locally, we do not receive
-                that progress simply because you play. Your device's
-                backup settings may also affect whether saved information
-                is backed up or restored.
+                Our games can store progress, scores, coins, rewards, unlocked
+                items, sound settings and appearance choices on your device
+                so you can continue playing. The online features below
+                describe Glass Blast. Other games may offer different features.
               </p>
             </Sub>
 
-            <Sub title="Optional profile names and reviewer access">
+            <Sub title="Guest profiles and public leaderboards">
               <p>
-                Glass Blast lets you choose an optional display name. You
-                can keep the default name and play without entering your
-                real name. Your saved display name, avatar, and frame are
-                stored on your device; this does not create an online
-                account or a public player directory.
+                When Glass Blast connects to our online service, it can
+                automatically create a guest account through Supabase. We
+                use an internal account ID and a public Player ID. Your
+                device stores a session so the game can recognise you when
+                you return. You can keep the default name and play without
+                giving us your real name or email address.
               </p>
-
               <p>
-                When you save a non-empty display name, the game sends a
-                hashed version of that name to our Supabase-hosted access
-                service to check whether it matches an authorized reviewer
-                name. The name itself is not sent in plain text in this
-                check. Hashing does not necessarily make information
-                anonymous, particularly when a name can be guessed. The
-                service also processes the connection's IP address and
-                uses a hashed IP-based identifier, a time bucket, and an
-                attempt count to limit repeated requests and prevent abuse.
+                The game sends your display name, avatar and frame to
+                Supabase. We check names for inappropriate content. Global
+                and country leaderboards show other players your display
+                name, avatar, frame, rank and best score. The leaderboard
+                data also includes your public Player ID and any seasonal
+                name colour. Choose a nickname that keeps personal details
+                private.
+                We don’t display your sign-in email on the leaderboard.
               </p>
-
               <p>
-                If reviewer access is requested, the service receives the
-                name hash and the access code entered to verify permission.
-                After successful verification, the game stores a signed
-                access pass in session storage on the device and sends it
-                to the service when revalidating access. The game does not
-                save the entered access code. Reviewer progress is kept
-                separate from normal player progress.
-              </p>
-
-              <p>
-                Our access-service code does not write submitted name
-                hashes or entered codes to its database or application
-                logs. Hosting infrastructure may process technical request
-                information for delivery, security, and troubleshooting.
-                Reviewer access is optional and is not needed for normal
-                gameplay.
+                We record a round ID, board size, score, duration and time
+                for completed rounds to update best scores and avoid counting
+                a round twice. Rounds played offline can sync when you
+                reconnect. For country rankings, we may store a country code
+                that our network provider estimates from your IP address.
               </p>
             </Sub>
 
-            <Sub title="Advertising information">
+            <Sub title="Optional Google sign-in and cloud saves">
               <p>
-                Games supported by advertising use services such as{" "}
-                <strong className="text-(--ink)">Google AdMob</strong>{" "}
-                to display ads, including optional rewarded ads.
+                If you choose Connect Google or Restore with Google, Google
+                and Supabase help us link or retrieve your player profile.
+                We may receive your Google account identifier, email
+                address and basic profile information for sign-in and
+                recovery. Google handles your password.
               </p>
-
-              <p>Google's advertising software may collect and process:</p>
-
-              <List
-                items={[
-                  "Your IP address, which can indicate your approximate location.",
-                  "Device and advertising identifiers.",
-                  "Information about interactions with the app and ads, such as launches, taps, and video views.",
-                  "Diagnostic information, such as crashes and performance problems.",
-                ]}
-              />
-
               <p>
-                This information helps provide and measure advertising,
-                operate the advertising service, and detect fraud. The
-                information processed can depend on your device settings,
-                privacy choices, location, and the advertising
-                configuration.
-              </p>
-
-              <p>
-                You can learn more in{" "}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-(--accent) underline-offset-4 hover:underline"
-                >
-                  Google's Privacy Policy
-                </a>
-                .
+                A linked profile can save progress automatically to
+                Supabase and restore it on another device. A save can include
+                scores, settings, profile choices, coins, abilities, rewards,
+                unlocked items, season progress and purchase flags. Your age
+                choice, analytics preference, sign-in credentials and raw
+                purchase tokens stay out of this gameplay save.
               </p>
             </Sub>
 
-            <Sub title="Information you send us">
+            <Sub title="Reviewer access checks">
               <p>
-                If you contact us, we receive the information you choose
-                to share, such as your email address, message, and any
-                screenshots or troubleshooting details.
+                When you submit a display name, the game also sends a
+                hashed version of it to a separate Supabase service to check
+                for authorised reviewer access. A hash can sometimes be
+                matched to a guessed name. Ordinary profile syncing uses
+                the display name itself. The service processes connection
+                information to limit repeated attempts.
               </p>
-
               <p>
-                We use this information to respond, investigate problems,
-                and provide support. Please avoid sending passwords,
-                payment card details, or other information that is not
-                needed for your request.
-              </p>
-
-              <p>
-                Our game support and privacy request form uses Formspree
-                to process submissions and deliver them to us.
-                Information you submit, including your email address,
-                message, request type, selected game, and optional name,
-                is processed by Formspree for this purpose. Please see{" "}
-                <a
-                  href="https://formspree.io/legal/privacy-policy/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-(--accent) underline underline-offset-4"
-                >
-                  Formspree's Privacy Policy
-                </a>{" "}
-                for information about its handling of data.
+                For reviewers, the service checks the entered code and name
+                hash. The game keeps a signed pass in session storage,
+                rechecks it with the service and keeps reviewer progress
+                separate. The game doesn’t save the code. Our access
+                service doesn’t write submitted name hashes or codes to
+                its database or application logs. Hosting providers may
+                keep technical request logs.
               </p>
             </Sub>
           </Section>
 
-          <Section id="website" title="2. Our website">
+          <Section id="website">
             <p>
-              When you visit games.desiglo.com, the hosting service may
-              process technical information needed to deliver and protect
-              the website, such as your IP address, browser information,
-              requested pages, and access times.
+              When you visit games.desiglo.com, our host may process your
+              IP address, browser information, requested pages and access
+              times to deliver and protect the site. The game analytics
+              setting applies to the game. If we add optional website
+              tracking, we’ll explain it and offer any required choices.
             </p>
-
             <p>
-              If we introduce optional analytics or other tracking tools,
-              we will explain them in this policy and provide any required
-              choices before using them.
+              When you email us or use <ContactLink />, we use the details
+              you provide to respond, investigate issues and handle privacy
+              requests. These can include your name, reply address, game,
+              request type, message and any screenshots you send.
             </p>
-
             <p>
-              Links to other websites take you to services with their own
-              privacy policies.
-            </p>
-          </Section>
-
-          <Section id="purchases" title="3. Purchases">
-            <p>
-              Where a game offers purchases through an app store, that
-              store processes your payment under its own terms and
-              privacy policy.
-            </p>
-
-            <p>
-              We do not receive your full payment card details. The game
-              or our purchase service may receive transaction information,
-              such as a product identifier, purchase status, or purchase
-              token, to provide an item, restore a purchase, or prevent
-              fraud.
-            </p>
-
-            <p>
-              Glass Blast uses Google Play Billing and a
-              purchase-verification service hosted on Supabase. The game
-              sends the product identifier, purchase token, and an
-              installation-specific identifier to this service to check
-              the purchase with Google Play, deliver or restore items,
-              and prevent duplicate rewards. The service keeps a receipt
-              record containing hashed purchase and installation
-              identifiers, the product identifier, and completion status.
-              Purchase tokens are also stored locally while a purchase
-              needs to be completed or recovered.
-            </p>
-
-            <p>
-              This section does not mean every Desiglo game offers
-              purchases.
+              Formspree processes form submissions and delivers them to our
+              email provider. You can read{" "}
+              <a className={linkStyle} href="https://formspree.io/legal/privacy-policy/">
+                Formspree’s privacy policy
+              </a>{" "}
+              or email us directly at <EmailLink />.
             </p>
           </Section>
 
-          <Section
-            id="use-sharing"
-            title="4. How information is used and shared"
-          >
-            <p>We use information relevant to the features you use to:</p>
+          <Section id="purchases">
+            <p>
+              Google Play handles payments for Glass Blast. We don’t
+              receive your full payment card details. To check a purchase
+              with Google Play, the game sends a product ID, purchase
+              token and installation identifier to our verification
+              service on Supabase. Your device may keep a token while a
+              purchase is being completed or recovered.
+            </p>
+            <p>
+              For shop purchases, we keep a receipt with hashed purchase
+              and installation identifiers, the product ID and delivery
+              status. For Blast Pass, we may also store a purchase token,
+              order or checkout ID, player ID, season, payment status and
+              a record of the benefits granted. We use these records to
+              deliver items, restore eligible purchases, handle refunds
+              and prevent fraud or duplicate rewards.
+            </p>
+          </Section>
 
+          <Section id="use-sharing">
+            <p>
+              We use information to run the game, save progress, maintain
+              rankings, deliver purchases, provide support, protect players
+              and improve gameplay. The services involved depend on the
+              features you use.
+            </p>
             <List
               items={[
-                "Save game progress and preferences.",
-                "Provide ads and award earned in-game rewards.",
-                "Process or restore supported purchases.",
-                "Check authorized reviewer access and protect that service against repeated or abusive requests.",
-                "Respond to support and privacy requests.",
-                "Diagnose problems and protect our services against misuse.",
-                "Meet applicable legal obligations.",
+                "Supabase hosts authentication, player profiles, rankings, cloud saves, purchase verification and reviewer access services.",
+                "Google provides sign-in, Google Play Billing, AdMob advertising and optional Google Analytics for Firebase.",
+                "Our website host, Formspree and email providers help deliver the website and handle support requests.",
               ]}
             />
-
             <p>
-              Information may be processed by service providers that
-              support these functions, including advertising providers,
-              app stores, backend hosting providers such as Supabase,
-              website hosting providers, form-processing
-              providers such as Formspree, and email providers.
-            </p>
-
-            <p>
-              Advertising software can send information directly from
-              your device to its provider. This may happen even when we
-              do not hold a copy ourselves.
-            </p>
-
-            <p>
-              We may also disclose information when required by law or
-              reasonably necessary to protect people, investigate fraud,
-              or defend legal rights.
+              Some services receive information directly from your device.
+              See{" "}
+              <a className={linkStyle} href="https://policies.google.com/privacy">
+                Google’s Privacy Policy
+              </a>{" "}
+              and{" "}
+              <a className={linkStyle} href="https://supabase.com/privacy">
+                Supabase’s Privacy Policy
+              </a>{" "}
+              for more information. We may also disclose information when
+              required by law or reasonably necessary to protect people,
+              investigate fraud or defend legal rights.
             </p>
           </Section>
 
-          <Section id="ad-choices" title="5. Advertising choices">
-            <p>
-              Where required, we ask for your privacy choices before
-              requesting ads.
-            </p>
-
-            <p>
-              If available in your game, you can reopen{" "}
-              <strong className="text-(--ink)">Ad privacy choices</strong>{" "}
-              in Settings to review or change those choices. You can
-              also use your device's privacy settings to manage its
-              advertising identifier.
-            </p>
-
-            <p>
-              Choosing non-personalized ads does not necessarily stop all
-              information processing. Some information may still be used
-              to deliver ads, measure performance, or prevent fraud.
-            </p>
-
-            <p>
-              Ad privacy forms vary by region and age settings. If no
-              form appears, it may not be available for your region or
-              applicable to your current settings, or the service may be
-              temporarily unavailable.
-            </p>
-
-            <p>
-              Rewarded ads are optional. The game explains the reward
-              before you choose to watch.
-            </p>
-          </Section>
-
-          <Section id="retention" title="6. How long information is kept">
-            <p>
-              Locally saved progress remains on your device until it is
-              reset or removed. Clearing app storage or uninstalling the
-              game normally removes local saves, although device backups
-              may retain or restore them.
-            </p>
-
-            <p>
-              We keep support correspondence only as long as reasonably
-              needed to resolve requests, maintain necessary records, and
-              meet legal obligations.
-            </p>
-
-            <p>
-              Purchase-verification records are kept as needed to provide
-              purchased items, restore eligible purchases, prevent
-              duplicate delivery and fraud, and meet applicable
-              obligations. Uninstalling the game does not automatically
-              remove these server-side records. You can contact us to
-              request deletion; some records may need to be retained for
-              these purposes.
-            </p>
-
-            <p>
-              Profile names remain on the device until changed or removed
-              with the app's local data. Reviewer passes are held in session
-              storage and are removed when you use Exit in reviewer mode
-              or when that session storage is cleared. A pass is also
-              rejected on revalidation if the reviewer credentials have
-              changed.
-            </p>
-
-            <p>
-              The access service stores rate-limit records containing a
-              hashed IP-based identifier, a minute bucket, and an attempt
-              count. When a new rate-limit check runs, records whose minute
-              bucket is more than two minutes behind the current minute
-              bucket are deleted. Cleanup is triggered by requests rather
-              than a timer, so records can remain longer when no further
-              checks occur. This cleanup does not delete separate hosting
-              logs, which are subject to the hosting provider's retention
-              settings and policies.
-            </p>
-
-            <p>
-              Advertising providers, app stores, and other independent
-              services keep information according to their own policies.
-              Removing a game does not automatically delete information
-              already held by those services.
-            </p>
-          </Section>
-
-          <Section id="rights" title="7. Your privacy rights">
-            <p>
-              Depending on where you live, you may have rights to access,
-              correct, delete, or receive a copy of personal information,
-              restrict or object to certain uses, or withdraw consent.
-            </p>
-
-            <p>
-              To make a request, contact us through <ContactLink />. Tell
-              us which game your request concerns. We may ask for limited
-              information to verify your request and protect your
-              privacy.
-            </p>
-
-            <p>
-              If information exists only on your device, we may be unable
-              to access it remotely. We can explain how to remove it
-              yourself. For information held independently by Google or
-              your app store, you may also need to use that provider's
-              privacy controls.
-            </p>
-
-            <p>
-              Where applicable, you can raise a concern with your local
-              data protection authority.
-            </p>
-          </Section>
-
-          <Section id="children" title="8. Children's privacy">
-            <p>
-              Glass Blast offers an age-group selection before requesting
-              ads. It asks for an age band, not a date of birth. The
-              selected age band is stored on the device and is used to
-              choose the advertising protections sent to Google. If
-              device storage is unavailable, the choice is kept for the
-              current session.
-            </p>
-
-            <p>
-              In the current version, players who select an age group
-              under 18, choose "Prefer not to say", or whose age is
-              unknown receive the protected advertising configuration.
-              The game requests child-directed and under-age-of-consent
-              treatment from Google AdMob and requests ads with Google's
-              General content rating. The game requests non-personalized
-              ads for all players.
-            </p>
-
-            <p>
-              These settings do not mean that advertising involves no
-              data processing. Google may still process information
-              needed to deliver ads, maintain security, and prevent
-              fraud, as described in the advertising section above. Ad
-              privacy forms are not shown in the game's protected-age
-              mode; their availability for other players also depends
-              on Google's consent requirements and the player's region.
-            </p>
-
-            <p>
-              Glass Blast does not require a player account, real name,
-              email address, or date of birth to play. The profile name is
-              optional; children can keep the default name or use a nickname
-              that does not identify them. Saving a non-empty profile name
-              involves the access-service processing described in Section
-              1, including for children. Purchases are handled by Google Play.
-              Parents and guardians can use Google Play's purchase
-              authentication and parental controls to manage purchases.
-            </p>
-
-            <p>
-              If a parent or guardian believes a child has provided
-              personal information to us inappropriately, please contact
-              us through <ContactLink /> so we can investigate and take
-              appropriate action, including deletion where appropriate.
-              Please do not include unnecessary information about the
-              child.
-            </p>
-
-            <p>
-              A game's content rating is separate from its privacy
-              settings. Other Desiglo games may have different audiences;
-              their applicable privacy information will describe their
-              own practices.
-            </p>
-          </Section>
-
-          <Section
-            id="security"
-            title="9. Security and international processing"
-          >
-            <p>
-              We use reasonable safeguards appropriate to the information
-              we handle. No method of storage or transmission is
-              completely secure.
-            </p>
-
-            <p>
-              Our service providers may process information in countries
-              other than your own. Where applicable law requires
-              safeguards for international transfers, those safeguards
-              must be in place.
-            </p>
-          </Section>
-
-          <Section id="games" title="10. Game-specific information">
-            <Sub title="Glass Blast: Block Puzzle">
-              <List
-                items={[
-                  "Game progress, scores, coins, customization choices, and gameplay preferences are saved locally on your device.",
-                  "You do not need a Desiglo account to play.",
-                  "Optional display names, avatars, and frames are stored locally. Saving a non-empty display name sends a name hash to a Supabase-hosted access service, which also processes connection information for security and rate limiting.",
-                  "Authorized reviewer access uses a signed pass held in session storage and checked by the access service; it does not create a normal player account.",
-                  "An age-group choice is stored locally to select advertising protections; no date of birth is requested.",
-                  "Google Play processes payments, and a Supabase-hosted service verifies purchases and records delivery status.",
-                  "The game uses Google AdMob for banner and optional rewarded advertising.",
-                  "Advertising software may process the information described in the advertising section above.",
-                  "The game does not request access to your contacts, microphone, photos, or precise GPS location.",
-                ]}
-              />
+          <Section id="ad-choices">
+            <Sub title="Optional game analytics">
+              <p>
+                In the public Android version of Glass Blast, analytics
+                stays off until a player who selected 18 or over enables
+                it. You can change your choice at any time in{" "}
+                <strong className="text-(--ink)">
+                  Settings → Privacy Choices → Game analytics
+                </strong>
+                . The game remembers your choice on that device.
+              </p>
+              <p>
+                When enabled, Google Analytics for Firebase receives screen
+                views, round starts and endings, board size, scores, play
+                time and details about rewards you claim. Google can also
+                process session events, app and device information, an
+                identifier for this app installation and approximate
+                location inferred from your IP address.
+              </p>
+              <p>
+                We use these reports to see how people play and improve
+                the game. We leave names, email addresses, Player IDs,
+                age choices and purchase tokens out of our custom game
+                events. Read more about{" "}
+                <a className={linkStyle} href="https://support.google.com/analytics/answer/11593727?hl=en">
+                  data collected by the Firebase Analytics SDK
+                </a>.
+              </p>
+              <p>
+                Turning analytics off stops future collection on that
+                device and resets local analytics data. It doesn’t erase
+                information already sent to Google. Leaderboards, cloud
+                saves, purchases and advertising work independently of
+                this switch.
+              </p>
             </Sub>
 
+            <Sub title="Advertising and rewarded ads">
+              <p>
+                Glass Blast uses Google AdMob for banner ads and optional
+                rewarded ads. The game shows the reward before you choose
+                to watch. We request non-personalised ads with a General
+                content rating for all players.
+              </p>
+              <p>
+                To show and measure ads, diagnose problems and prevent
+                fraud, Google may process your IP address, approximate
+                location, app and device identifiers, and any available
+                advertising identifier. Google can also process app launches,
+                ad taps, video views and diagnostic data such as crash
+                reports. What’s available depends on your device, region and
+                privacy settings. See{" "}
+                <a className={linkStyle} href="https://developers.google.com/admob/android/privacy/play-data-disclosure">
+                  Google’s AdMob data disclosures
+                </a>.
+              </p>
+              <p>
+                Where required, the game asks for privacy choices before
+                requesting ads. To review them, open{" "}
+                <strong className="text-(--ink)">
+                  Settings → Privacy Choices → Ad privacy choices
+                </strong>
+                . Google’s form depends on your region and age settings,
+                and may be unavailable. Your device may also provide
+                controls for its advertising identifier.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="retention">
+            <Sub title="Game and account data">
+              <p>
+                Local progress stays on your device until you reset or
+                remove it. Clearing app storage or uninstalling the game
+                normally removes local data. Device backups may restore
+                it. If you play as a guest, you may lose access to your
+                profile when you clear the app.
+              </p>
+              <p>
+                Your online account, profile, round history, rankings and
+                cloud saves can remain after you uninstall. We keep them
+                while needed to run your account, maintain rankings and
+                restore progress. You can{" "}
+                <a className={linkStyle} href="#account-deletion">
+                  request deletion
+                </a>{" "}
+                even if you no longer have the app.
+              </p>
+            </Sub>
+            <Sub title="Support and purchases">
+              <p>
+                We delete routine support correspondence within 90 days
+                after resolving the issue and deletion correspondence
+                within 90 days after closing the request. This includes
+                copies we control in email, Formspree and our database.
+              </p>
+              <p>
+                We keep the minimum purchase records needed to deliver or
+                restore items, prevent duplicate delivery and fraud, and
+                meet legal obligations. We delete them when those needs
+                end.
+              </p>
+            </Sub>
+            <Sub title="Analytics, service logs and backups">
+              <p>
+                Retention of user and event data in Google Analytics
+                depends on our property’s retention settings. Aggregated
+                reports may last longer. Google Play, advertising services
+                and hosting providers apply their own policies to the
+                records they control. Copies in backups may remain until
+                those backups expire.
+              </p>
+            </Sub>
+            <Sub title="Reviewer checks">
+              <p>
+                Exiting reviewer mode or clearing session storage removes
+                the reviewer pass. A change to the reviewer credentials
+                invalidates the pass at the next check.
+              </p>
+              <p>
+                To limit repeated attempts, the access service stores a
+                hashed IP-based identifier, the minute of the check and
+                an attempt count. Each new check clears records from
+                earlier than the previous two minutes. They can remain
+                longer if no further checks occur. Hosting logs follow a separate
+                retention schedule.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="rights">
+            <div id="account-deletion" className="scroll-mt-28 rounded-[1.25rem] border border-(--line) bg-(--surface) p-5 sm:p-6">
+              <h3 className="text-lg font-semibold tracking-[-0.02em] text-(--ink)">
+                How to delete your Glass Blast account and data
+              </h3>
+              <p className="mt-3">
+                You can request deletion of a guest or Google-linked
+                account without signing in or reinstalling the game. A
+                parent or guardian can also request deletion for a child.
+              </p>
+              <ol className="mt-4 list-decimal space-y-3 pl-5">
+                <li>
+                  Email <EmailLink /> or open{" "}
+                  <ContactLink deletion>our deletion request page</ContactLink>{" "}
+                  and select “Data deletion request”. In the game, you
+                  can reach the form through Settings → Contact us.
+                </li>
+                <li>
+                  Name the game and tell us whether you want to delete
+                  your entire account and associated data or only certain
+                  records. Include a reply email and, if available, your
+                  public Player ID from Profile → Player ID → Copy.
+                </li>
+                <li>
+                  We may ask for limited information to verify the request.
+                  Never send passwords, access codes, purchase tokens or
+                  payment card details.
+                </li>
+              </ol>
+              <p className="mt-4">
+                We aim to complete verified requests within 30 days. If
+                we need more time, we’ll explain why and give you an
+                expected completion date.
+              </p>
+            </div>
+
+            <Sub title="What happens to your information">
+              <p>
+                A full deletion request covers your game account, the link
+                to Google, profile, leaderboard entries, scores, round
+                history, cloud saves and other associated records we
+                control. We’ll review any effect on purchase restoration
+                with you. If we must keep specific records for security,
+                fraud prevention or legal reasons, we’ll explain what we
+                keep, why and for how long.
+              </p>
+              <p>
+                Deleting your game account leaves your Google account and
+                Google Play’s own order history intact. To remove data
+                held only on your device, clear the game’s app storage.
+                For data a provider controls independently, you may also
+                need to use its privacy controls.
+              </p>
+            </Sub>
+
+            <Sub title="Other privacy requests">
+              <p>
+                Depending on where you live, you may have the right to
+                access, correct, copy or delete your personal information,
+                restrict or object to its use, withdraw consent or complain
+                to a data protection authority. To make a request, email{" "}
+                <EmailLink /> or use <ContactLink />.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="children">
             <p>
-              We will add information for other games here when their
-              features or data practices need further explanation.
+              Before requesting ads, Glass Blast asks you to select your
+              age in years or choose “Prefer not to say”. The game saves
+              only your age group or that preference on your device. If
+              local storage is unavailable, the choice lasts for the
+              current session. We don’t ask for your date of birth.
+              The game uses the choice to set advertising protections
+              and determine whether analytics is available.
+            </p>
+            <p>
+              For players under 18, those who select “Prefer not to say”
+              and those whose age is unknown, analytics stays off. The
+              game requests child-directed and under-age-of-consent
+              treatment from AdMob and skips the ad privacy form. Google
+              may still process data to deliver ads and prevent fraud.
+            </p>
+            <p>
+              Guest profiles, public rankings and name checks can still
+              apply. Children should keep the default name or choose a
+              nickname without personal details. Parents and guardians can
+              use Google Play’s purchase controls and can{" "}
+              <a className={linkStyle} href="#account-deletion">
+                request deletion of a child’s data
+              </a>{" "}
+              or contact us with concerns. Please share only what we need
+              to investigate.
             </p>
           </Section>
 
-          <Section id="changes" title="11. Changes to this policy">
+          <Section id="security">
             <p>
-              We may update this policy when our games, services, or
-              privacy practices change. The latest version will remain
-              available at{" "}
-              <strong className="break-words text-(--ink)">
-                https://games.desiglo.com/privacy
-              </strong>
-              .
+              We use safeguards to protect information, including session
+              checks for account access and verification of purchases
+              with Google Play. No method of transmission or storage
+              is completely secure.
             </p>
-
             <p>
-              We will update the date at the top and provide additional
-              notice or request consent when required. Updating this
-              page does not replace any consent required for a new use
-              of information.
+              Our service providers may process information outside your
+              country. We use safeguards for international transfers where
+              required by applicable law.
             </p>
           </Section>
 
-          <Section id="contact" title="12. Contact us">
-            <p>For privacy questions, concerns, or requests:</p>
+          <Section id="games">
+            <p>In Glass Blast on Android, you can use these controls.</p>
+            <List
+              items={[
+                "Profile lets you change your public display name, avatar or frame and copy your Player ID.",
+                "Settings → Save your progress lets you connect Google or restore a linked save.",
+                "Settings → Privacy Choices contains Game analytics and Ad privacy choices, where available.",
+                "Settings → Contact us opens support for account and data deletion requests.",
+              ]}
+            />
+            <p>
+              Glass Blast doesn’t request access to your contacts,
+              microphone, photos or precise GPS location.
+            </p>
+          </Section>
+
+          <Section id="changes">
+            <p>
+              We may update this policy as our games and services change.
+              We’ll revise the date above and post the current version at{" "}
+              <a className={linkStyle} href="https://games.desiglo.com/privacy">
+                games.desiglo.com/privacy
+              </a>. We’ll provide additional notice or ask for consent when
+              required.
+            </p>
+          </Section>
+
+          <Section id="contact">
+            <p>Contact us about privacy, your account or a data request.</p>
 
             <div className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-6">
               <dl className="space-y-3">
@@ -637,10 +612,17 @@ export default function PrivacyPolicy() {
 
                 <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
                   <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
-                    Contact
+                    Email
                   </dt>
-                  <dd>
-                    <ContactLink>Desiglo Games contact form</ContactLink>
+                  <dd className="min-w-0"><EmailLink /></dd>
+                </div>
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
+                    Deletion
+                  </dt>
+                  <dd className="min-w-0">
+                    <ContactLink deletion>Request data deletion</ContactLink>
                   </dd>
                 </div>
 
@@ -651,7 +633,7 @@ export default function PrivacyPolicy() {
                   <dd className="min-w-0">
                     <a
                       href="https://games.desiglo.com"
-                      className="break-words text-(--accent) underline-offset-4 hover:underline"
+                      className={linkStyle}
                     >
                       https://games.desiglo.com
                     </a>
@@ -663,7 +645,7 @@ export default function PrivacyPolicy() {
                 href={CONTACT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-(--accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--accent-hover)"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
               >
                 Open the contact form
                 <ArrowUpRight size={16} aria-hidden="true" />

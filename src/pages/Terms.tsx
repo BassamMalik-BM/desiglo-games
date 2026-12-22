@@ -4,70 +4,124 @@ import { ArrowUpRight } from "lucide-react";
 
 const CONTACT_URL = "https://games.desiglo.com/contact";
 const PUBLISHER = "Bassam Malik";
-const GOVERNING_LAW = "[country and applicable state or province]"; // ← e.g. "Pakistan"
 
-function ContactLink({ children = "our contact form" }: { children?: ReactNode }) {
+const CONTACT_EMAIL = "contact@desiglo.com";
+const linkStyle =
+  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere] hover:decoration-current";
+
+function EmailLink() {
+  return (
+    <a href={`mailto:${CONTACT_EMAIL}`} className={linkStyle}>
+      {CONTACT_EMAIL}
+    </a>
+  );
+}
+
+function ContactLink({
+  children = "our contact form",
+  deletion = false,
+}: {
+  children?: ReactNode;
+  deletion?: boolean;
+}) {
   return (
     <a
-      href={CONTACT_URL}
+      href={deletion ? `${CONTACT_URL}#data-deletion` : CONTACT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-(--accent) underline-offset-4 hover:underline"
+      className={linkStyle}
     >
       {children}
-      <ArrowUpRight size={14} />
+      <ArrowUpRight className="ml-0.5 inline" size={14} aria-hidden="true" />
     </a>
   );
 }
 
-function ExtLink({ href, children }: { href: string; children: ReactNode }) {
+const sections = {
+  "who-can-play": "1. Who can play",
+  using: "2. Using our games fairly",
+  progress: "3. Profiles, scores and saved progress",
+  "virtual-items": "4. Virtual items, Glass Road and Blast Pass",
+  purchases: "5. Purchases, restoration and refunds",
+  ads: "6. Advertising and optional rewards",
+  content: "7. Content and gameplay recordings",
+  updates: "8. Updates and availability",
+  enforcement: "9. Fair enforcement",
+  privacy: "10. Privacy and account deletion",
+  responsibility: "11. Our responsibilities",
+  law: "12. Applicable law and disputes",
+  changes: "13. Changes to these terms",
+  contact: "14. Contact us",
+};
+
+function Contents() {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-(--accent) underline-offset-4 hover:underline">
-      {children}
-    </a>
+    <ol className="mt-4 space-y-2.5 text-sm">
+      {Object.entries(sections).map(([id, title]) => (
+        <li key={id}>
+          <a
+            href={`#${id}`}
+            className="block py-1 text-(--muted) transition hover:text-(--ink) lg:py-0"
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ol>
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({
+  id,
+  children,
+}: {
+  id: keyof typeof sections;
+  children: ReactNode;
+}) {
   return (
     <section id={id} className="scroll-mt-28 border-t border-(--line) pt-10">
-      <h2 className="text-2xl font-semibold tracking-[-0.03em]">{title}</h2>
-      <div className="mt-5 space-y-4 leading-7 text-(--muted)">{children}</div>
+      <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+        {sections[id]}
+      </h2>
+      <div className="mt-5 space-y-4 leading-7 text-(--muted)">
+        {children}
+      </div>
     </section>
+  );
+}
+
+function Sub({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="pt-2">
+      <h3 className="text-lg font-semibold tracking-[-0.02em] text-(--ink)">
+        {title}
+      </h3>
+      <div className="mt-3 space-y-4">{children}</div>
+    </div>
   );
 }
 
 function List({ items }: { items: ReactNode[] }) {
   return (
     <ul className="space-y-2.5">
-      {items.map((item, i) => (
-        <li key={i} className="flex gap-3">
-          <span className="mt-2.75 h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)" />
-          <span>{item}</span>
+      {items.map((item, index) => (
+        <li key={index} className="flex gap-3">
+          <span
+            aria-hidden="true"
+            className="mt-2.75 h-1.5 w-1.5 shrink-0 rounded-sm bg-(--accent)"
+          />
+          <span className="min-w-0">{item}</span>
         </li>
       ))}
     </ul>
   );
 }
-
-const B = ({ children }: { children: ReactNode }) => <strong className="text-(--ink)">{children}</strong>;
-
-const toc = [
-  ["who-can-play", "1. Who can play"],
-  ["using", "2. Using our games"],
-  ["progress", "3. Game progress and saved information"],
-  ["virtual-items", "4. Coins, boosters, themes, and other virtual items"],
-  ["purchases", "5. Purchases and refunds"],
-  ["ads", "6. Advertising and optional rewards"],
-  ["content", "7. Our content and your gameplay recordings"],
-  ["updates", "8. Updates and availability"],
-  ["enforcement", "9. Fair enforcement"],
-  ["privacy", "10. Privacy"],
-  ["responsibility", "11. Responsibility when something goes wrong"],
-  ["law", "12. Applicable law and resolving concerns"],
-  ["changes", "13. Changes to these terms"],
-  ["contact", "14. Contact us"],
-];
 
 export default function Terms() {
   useEffect(() => {
@@ -78,284 +132,498 @@ export default function Terms() {
     <article className="g-container py-16 md:py-24">
       <header className="max-w-3xl">
         <span className="eyebrow">Legal</span>
-        <h1 className="mt-5 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
+        <h1 className="mt-5 text-[clamp(2.15rem,5vw,4rem)] font-semibold leading-none tracking-tighter">
           Terms and <span className="text-gradient">Conditions</span>
         </h1>
-        <p className="mt-4 text-sm text-(--muted)">Last updated: 27 November 2026</p>
+        <p className="mt-4 text-sm text-(--muted)">
+          Last updated <time dateTime="2026-12-22">22 December 2026</time>
+        </p>
+
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
           <p>
-            Welcome to Desiglo Games! These terms explain the rules for using our games and website, including how
-            virtual items, advertising, and purchases work.
+            <strong className="text-(--ink)">{PUBLISHER}, operating as Desiglo Games</strong>,
+            provides games.desiglo.com and the games that link to these
+            terms, including Glass Blast: Block Puzzle.
           </p>
           <p>
-            Our services are provided by <B>{PUBLISHER}, operating as Desiglo Games</B> (&quot;Desiglo Games,&quot; &quot;we,&quot; &quot;us,&quot;
-            or &quot;our&quot;).
+            Please read these terms before using our website or games.
+            If you don’t agree, please don’t use these services. Each
+            feature described below applies only where we offer it.
+            You keep all rights that consumer law guarantees you.
           </p>
           <p>
-            These terms apply to <B>games.desiglo.com</B> and any Desiglo game that links to them, including{" "}
-            <B>Glass Blast: Block Puzzle</B>. Features vary between games, so sections about purchases, online
-            features, or rewards apply only where those features are available.
+            For help, email <EmailLink /> or use <ContactLink />.
           </p>
-          <p>
-            Please read these terms before playing. If you do not agree, do not use our services. Nothing in these
-            terms takes away rights you have under applicable consumer law.
-          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-base">
+            <a className={linkStyle} href="#virtual-items">
+              Glass Road and Blast Pass
+            </a>
+            <a className={linkStyle} href="#purchases">
+              Purchases and refunds
+            </a>
+            <a className={linkStyle} href="#privacy">
+              Account deletion
+            </a>
+          </div>
         </div>
       </header>
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-[260px_1fr]">
-        <nav aria-label="On this page" className="hidden lg:block">
-          <div className="sticky top-28 rounded-[1.25rem] border border-(--line) bg-(--surface) p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--muted)">On this page</p>
-            <ol className="mt-4 space-y-2.5 text-sm">
-              {toc.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="text-(--muted) transition hover:text-(--ink)">{label}</a>
-                </li>
-              ))}
-            </ol>
+      <div className="mt-12 grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+        <nav aria-label="On this page">
+          <details className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-5 lg:hidden">
+            <summary className="cursor-pointer text-sm font-semibold">
+              On this page
+            </summary>
+            <Contents />
+          </details>
+          <div className="sticky top-28 hidden max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-[1.25rem] border border-(--line) bg-(--surface) p-5 lg:block">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-(--muted)">
+              On this page
+            </p>
+            <Contents />
           </div>
         </nav>
 
-        <div className="max-w-3xl space-y-12">
-          <Section id="who-can-play" title="1. Who can play">
-            <p>Please follow the age restrictions and eligibility requirements stated for each game.</p>
+        <div className="min-w-0 max-w-3xl space-y-12">
+          <Section id="who-can-play">
             <p>
-              If you are below the age at which you can legally agree to these terms in your country, a parent or
-              legal guardian must review and agree to them on your behalf.
+              Follow the age and eligibility requirements for each game.
+              If you’re too young to agree to these terms where you live,
+              ask a parent or legal guardian to read them and agree on
+              your behalf before you play.
             </p>
             <p>
-              Purchases by children must be authorized by a parent or guardian. Device and app-store purchase
-              controls can help prevent unauthorized spending.
+              Children need permission from a parent or guardian before
+              making purchases. Parents and guardians can use device and
+              app store controls to manage spending.
             </p>
           </Section>
 
-          <Section id="using" title="2. Using our games">
+          <Section id="using">
             <p>
-              We give you a limited, personal, non-exclusive, non-transferable permission to use our games for your
-              own entertainment, subject to these terms.
+              We give you a limited, personal, non-exclusive and
+              non-transferable licence to play our games for your own
+              entertainment under these terms.
             </p>
-            <p>You may not:</p>
+            <p>To keep play fair and protect other players, please follow these rules.</p>
             <List
               items={[
-                "Use cheats, bots, or exploits to manipulate rewards, purchases, scores, or online features.",
-                "Interfere with the operation or security of our services.",
-                "Attempt to access systems or information without permission.",
-                "Resell or distribute unauthorized copies of our games or assets.",
-                "Use our services for unlawful activities.",
+                "Play without cheats, bots or exploits. Don’t manipulate scores, rankings, rewards, save files or purchases to gain an unfair advantage.",
+                "Choose a respectful display name. Don’t impersonate another person or use abusive, hateful or sexually explicit names.",
+                "Only access accounts, reviewer features and information you have permission to use. Don’t disrupt the game or its security.",
+                "Don’t resell or distribute unauthorised copies of our games or assets, or use our services unlawfully.",
               ]}
             />
             <p>
-              These restrictions do not prevent activities that applicable law expressly permits, including legally
-              protected rights to examine software.
+              These rules preserve any rights the law gives you to
+              examine software or carry out other protected activities.
             </p>
           </Section>
 
-          <Section id="progress" title="3. Game progress and saved information">
-            <p>Some games save progress, scores, coins, items, and preferences on your device.</p>
+          <Section id="progress">
+            <Sub title="Playing as a guest">
+              <p>
+                You can play Glass Blast without signing in with Google.
+                The game saves progress on your device and can automatically
+                create a guest profile when you connect to our online
+                service. Clearing app storage, uninstalling the game or
+                losing your device may leave you unable to recover guest
+                progress. Device backups depend on your settings.
+              </p>
+            </Sub>
+
+            <Sub title="Public rankings">
+              <p>
+                When you’re online, completed rounds can sync to the global
+                and country leaderboards. Rounds played offline can sync
+                later. Other players can see your display name, avatar,
+                frame, rank and best score. Leaderboard data includes your
+                public Player ID. Keep personal details out of your nickname.
+              </p>
+              <p>
+                We may filter inappropriate names. If you think a name
+                was blocked or a result was recorded in error, please
+                contact us so we can review it.
+              </p>
+            </Sub>
+
+            <Sub title="Saving and switching devices">
+              <p>
+                To back up your progress, open{" "}
+                <strong className="text-(--ink)">
+                  Settings → Save your progress → Connect Google
+                </strong>
+                . A linked profile saves automatically while you play.
+                Before switching devices, connect to the internet, choose
+                “Save now” and check that the save succeeds.
+              </p>
+              <p>
+                On another device, choose “Restore with Google” and use
+                the same Google account. Review the saved game before
+                you confirm.{" "}
+                <strong className="text-(--ink)">
+                  Restoring replaces the progress on that device.
+                </strong>{" "}
+                Coins, items and scores from separate saves won’t be added
+                together. We may be unable to recover progress that only
+                existed on a lost device.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="virtual-items">
             <p>
-              Unless a game specifically offers cloud saves or account synchronization, do not assume your progress
-              will transfer between devices or be recoverable after clearing storage, uninstalling the game, or losing
-              your device.
+              Games may offer coins, abilities, themes, block styles,
+              avatars and other virtual items through play, optional
+              rewarded ads, promotions or purchases. You may use these
+              items within the relevant game. They have no cash value
+              and can’t be redeemed for money or transferred between
+              games unless we expressly offer that feature.
             </p>
             <p>
-              Device backups may restore some information, but their availability depends on your device and backup
-              settings.
+              Purchasing an item gives you permission to use it in the
+              game. The rights to the underlying software and artwork
+              stay with their owners. Coins and abilities are used up
+              when you spend them.
+            </p>
+
+            <Sub title="Glass Road Premium">
+              <p>
+                You can earn every Glass Road milestone reward through
+                regular play. Premium is a one-time purchase that
+                permanently doubles new Glass Road points from activation
+                onwards. It leaves earlier points, round scores, personal
+                bests, leaderboard scores and Blast Pass progress unchanged.
+              </p>
+              <p>
+                For example, if you score 450 points with the boost active,
+                you earn 900 Glass Road points. Your round score remains 450.
+              </p>
+            </Sub>
+
+            <Sub title="Blast Pass Premium">
+              <p>
+                When available, Blast Pass seasons follow calendar months
+                in Coordinated Universal Time (UTC). A season runs from
+                midnight UTC on the first day of the month until the next
+                month begins. Check the time remaining in the game before
+                buying.
+              </p>
+              <p>
+                <strong className="text-(--ink)">
+                  Premium is a one-time purchase for the current season only.
+                </strong>{" "}
+                It doesn’t renew automatically. If you buy near the end of
+                a season, you only get the time remaining in that season.
+                The next season requires a separate purchase if you want
+                its premium track.
+              </p>
+              <p>
+                Play to reach reward tiers. Activating Premium lets you
+                claim premium rewards for tiers you’ve already reached
+                that season and those you reach before it ends. You still
+                need to earn the remaining tiers.
+              </p>
+              <p>
+                After the final tier, you can earn Bonus Gifts through
+                further play. Each gift contains a randomly selected coin
+                or ability reward. You can earn these gifts without
+                buying Premium.
+              </p>
+              <p>
+                Claim your rewards before the season ends. At the change
+                of season, tier progress resets, the seasonal name colour
+                expires and unclaimed rewards from the previous track
+                become unavailable. You keep the cosmetics you claimed
+                and any unspent coins and unused abilities.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="purchases">
+            <Sub title="Before you pay">
+              <p>
+                Purchases are optional. Glass Blast uses Google Play
+                Billing on Android. Check the product, its duration where
+                applicable and the final price in Google Play before
+                confirming. If the item or price differs from what you
+                expected, cancel checkout and contact us.
+              </p>
+              <p>
+                Use only a payment method you’re authorised to use.
+                Google Play’s payment terms also apply. We verify purchases
+                with Google Play to deliver items and prevent duplicate
+                rewards. Verification may require an internet connection.
+              </p>
+            </Sub>
+
+            <Sub title="Missing items and restoring purchases">
+              <p>
+                If a payment went through but the item is missing, check
+                your Google Play order status and reopen the game while
+                online. Use the Google Play account that made the purchase
+                and select{" "}
+                <strong className="text-(--ink)">Settings → Restore purchases</strong>.
+              </p>
+              <p>
+                This checks eligible purchases, such as permanent themes
+                and Glass Road Premium. It won’t replenish spent coins or
+                abilities or extend a season. To recover saved progress,
+                use “Restore with Google” as described in{" "}
+                <a className={linkStyle} href="#progress">section 3</a>.
+              </p>
+              <p>
+                If you still need help, email <EmailLink /> or use{" "}
+                <ContactLink />. Include the game name, item and Google
+                Play order ID if available. Never share passwords,
+                verification codes, purchase tokens or card details.
+              </p>
+            </Sub>
+
+            <Sub title="Refunds">
+              <p>
+                Refund eligibility depends on the purchase, applicable
+                law and the store’s policies. See{" "}
+                <a
+                  className={linkStyle}
+                  href="https://support.google.com/googleplay/answer/2479637?hl=en-GB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Play’s refund policy
+                </a>{" "}
+                for instructions. A refund or reversed payment may remove
+                access to the corresponding item or benefit.
+              </p>
+              <p>
+                You retain your legal rights if paid content is faulty,
+                unavailable or different from its description.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="ads">
+            <p>
+              Glass Blast uses Google AdMob for banner ads and optional
+              rewarded ads. Availability depends on your connection,
+              region, privacy settings and the ad provider.
             </p>
             <p>
-              If progress or purchased content goes missing, contact us through <ContactLink />. Our ability to restore
-              locally saved progress may be limited. This does not affect your rights concerning purchases.
+              Before you choose to watch a rewarded ad, the game shows
+              what you can earn and the action required. You can decline
+              and continue playing without that extra reward. We deliver
+              the reward when you complete the required action.
+            </p>
+            <p>
+              A connection problem or interrupted ad can affect delivery.
+              If you completed an ad and the reward is missing, use{" "}
+              <ContactLink /> and tell us the reward and roughly when
+              you watched. We’ll investigate.
+            </p>
+            <p>
+              Showing an ad doesn’t mean we endorse the advertiser or
+              its products. The advertiser’s terms apply to any purchases
+              or other dealings you have with it.
             </p>
           </Section>
 
-          <Section id="virtual-items" title="4. Coins, boosters, themes, and other virtual items">
+          <Section id="content">
             <p>
-              Our games may offer virtual coins, boosters, extra moves, themes, or other digital items. You may obtain
-              them through gameplay, optional ads, promotions, or purchases where available.
+              Our games include software, artwork, music, branding and
+              other material that we own or use under licence. Those
+              rights remain with their respective owners.
             </p>
             <p>
-              These items are for use within the relevant game. They are not money, bank deposits, or an investment,
-              and cannot be exchanged for cash or transferred between games unless we expressly provide that feature.
-            </p>
-            <p>
-              Purchasing a virtual item gives you permission to use it within the game, rather than ownership of the
-              game's underlying software or artwork.
-            </p>
-            <p>
-              We may adjust gameplay balance and reward systems. If a change materially affects purchased content, we
-              will provide any notice or remedy required by applicable law.
+              You may share your gameplay screenshots and recordings,
+              including in monetised reviews and videos. Please don’t
+              imply that we endorse your work or distribute game assets
+              separately. This permission covers only material we can
+              license. You may need separate permission for third-party
+              music, ads or other content in a recording.
             </p>
           </Section>
 
-          <Section id="purchases" title="5. Purchases and refunds">
+          <Section id="updates">
             <p>
-              Some games may offer optional purchases. The price and what you receive will be shown before you confirm
-              payment.
+              We may update our games to fix problems, improve performance,
+              adjust gameplay balance and rewards or introduce new features.
+              Online features, including rankings, cloud saves and purchase
+              verification, may need an internet connection and a current
+              version of the game.
             </p>
             <p>
-              Purchases made through an app store are also subject to that store's payment terms. Only make purchases
-              using a payment method you are authorized to use.
+              We aim to keep the games running reliably. Maintenance,
+              network problems or changes to devices and operating systems
+              may affect availability or compatibility.
             </p>
             <p>
-              Refund eligibility depends on the purchase, the store's policies, and applicable law. These terms do not
-              make every purchase non-refundable or remove your rights when content is faulty, unavailable, or not as
-              described.
-            </p>
-            <p>
-              For purchases through Google Play, see{" "}
-              <ExtLink href="https://support.google.com/googleplay/answer/2479637">Google Play's refund policy</ExtLink>.
-            </p>
-            <p>
-              If an item is not delivered or does not work, contact us through <ContactLink /> with the game name and
-              relevant order information. Do not send your password or full payment card details.
-            </p>
-            <p>When a purchase is refunded or reversed, access to the associated item may be removed.</p>
-          </Section>
-
-          <Section id="ads" title="6. Advertising and optional rewards">
-            <p>Some games display advertising from third-party providers.</p>
-            <p>
-              Rewarded ads are optional. Before you choose to watch, the game will explain the reward and any relevant
-              conditions or limits.
-            </p>
-            <p>
-              A reward is normally granted when the advertising service confirms the required action has been
-              completed. An interrupted ad, connection problem, or technical failure may prevent confirmation. If you
-              completed an ad but did not receive the promised reward, please contact us through <ContactLink />.
-            </p>
-            <p>
-              Ad availability can vary by location, connection, and provider. We cannot guarantee that an ad will
-              always be available.
-            </p>
-            <p>
-              An advertisement is not our endorsement of the advertised product. Any purchase or interaction with an
-              advertiser is subject to that provider's terms.
+              If we discontinue a service or a change materially affects
+              paid content, we’ll give reasonable notice where practicable
+              and provide the notice and remedies required by law.
             </p>
           </Section>
 
-          <Section id="content" title="7. Our content and your gameplay recordings">
+          <Section id="enforcement">
             <p>
-              Our games contain software, artwork, music, branding, and other content owned by us or used under
-              license. Those rights remain with their respective owners.
+              If you seriously or repeatedly breach these terms, we may
+              restrict your access to the affected online features. We’ll
+              act proportionately and explain our decision where practical.
+              Fraud, security risks or unlawful conduct may require
+              immediate action.
             </p>
             <p>
-              You may share your own gameplay screenshots and recordings, including in monetized reviews or gameplay
-              videos, provided you do not imply official endorsement or distribute our assets separately.
-            </p>
-            <p>
-              This permission does not grant rights to third-party music, advertisements, or other content that we
-              cannot license on someone else's behalf.
-            </p>
-          </Section>
-
-          <Section id="updates" title="8. Updates and availability">
-            <p>
-              We may release updates to fix problems, improve performance, adjust gameplay, or introduce features. Some
-              features may require an updated version or an internet connection.
-            </p>
-            <p>
-              We aim to keep our games working reliably, but cannot promise uninterrupted availability or
-              compatibility with every device.
-            </p>
-            <p>
-              If we discontinue a service or make a change that materially affects access to purchased content, we
-              will provide reasonable notice where practicable and any remedies required by law.
+              If you believe we made a mistake, ask us to review it
+              through <ContactLink />. Include the game name, your public
+              Player ID if available and a short description of what happened.
             </p>
           </Section>
 
-          <Section id="enforcement" title="9. Fair enforcement">
-            <p>
-              If you seriously or repeatedly breach these terms, we may restrict access to affected online services or
-              features where technically possible.
-            </p>
-            <p>
-              Any action will be proportionate to the circumstances. Where practical, we will explain the reason and
-              give you a way to contact us about a mistake. Immediate action may be necessary to address fraud,
-              security risks, or unlawful conduct.
-            </p>
-            <p>
-              You may stop using our services at any time. Uninstalling a game does not automatically request a refund
-              or delete information held by independent service providers.
-            </p>
-          </Section>
-
-          <Section id="privacy" title="10. Privacy">
+          <Section id="privacy">
             <p>
               Our{" "}
-              <Link to="/privacy" className="font-medium text-(--accent) underline-offset-4 hover:underline">
-                Privacy Policy
-              </Link>{" "}
-              explains how information is handled when you use our games and website.
+              <Link to="/privacy" className={linkStyle}>Privacy Policy</Link>{" "}
+              explains how we handle information, including guest profiles,
+              Google sign-in, Supabase cloud saves, public rankings,
+              purchases, ads and optional Google Analytics for Firebase.
             </p>
             <p>
-              Privacy choices and any consent required for data processing are handled separately. Agreeing to these
-              terms does not replace those choices.
+              Agreeing to these terms leaves your privacy choices unchanged.
+              In the public Android version of Glass Blast, game analytics
+              is off by default. Players aged 18 or over can turn it on
+              or off in{" "}
+              <strong className="text-(--ink)">Settings → Privacy Choices</strong>.
+              Advertising controls are separate and depend on your age
+              settings and region. Scores can still sync when analytics
+              is off.
+            </p>
+            <Sub title="Deleting your account and associated data">
+              <p>
+                You can stop playing at any time. Uninstalling the game
+                can remove your local save. Your online records may remain,
+                and uninstalling won’t start a refund or deletion request.
+              </p>
+              <p>
+                To request deletion of a guest or Google-linked game
+                account and its data, email <EmailLink /> or open{" "}
+                <ContactLink deletion>our deletion request page</ContactLink>{" "}
+                and choose “Data deletion request”. You can also reach
+                the form from Settings → Contact us. You can request
+                deletion without reinstalling the game.
+              </p>
+              <p>
+                Tell us which game and account you mean. If available,
+                include the public Player ID from your profile. We may
+                need to verify your request. Deletion can affect your
+                ability to recover progress or purchases. Our Privacy
+                Policy explains what we delete and which records we may
+                need to keep.
+              </p>
+            </Sub>
+          </Section>
+
+          <Section id="responsibility">
+            <p>
+              We’ll use reasonable care and skill in providing our services.
+              If something goes wrong, please contact us so we can
+              investigate and help put it right.
+            </p>
+            <p>
+              Where the law allows, we aren’t responsible for losses
+              caused by circumstances outside our reasonable control or
+              by your breach of these terms. We provide our games for
+              personal entertainment. Where permitted by law, we exclude
+              responsibility for business losses arising from their use.
+            </p>
+            <p>
+              Nothing in these terms limits or excludes our liability
+              for fraud, death or personal injury caused by negligence,
+              or anything else for which the law prevents us from limiting
+              or excluding liability. Your mandatory consumer rights
+              remain in place.
             </p>
           </Section>
 
-          <Section id="responsibility" title="11. Responsibility when something goes wrong">
-            <p>We will exercise reasonable care and skill in providing our services.</p>
+          <Section id="law">
             <p>
-              To the extent permitted by law, we are not responsible for losses caused by circumstances outside our
-              reasonable control or by your breach of these terms. Our games are provided for personal entertainment,
-              and we do not accept responsibility for business losses arising from their use where the law permits
-              that exclusion.
+              If you have a concern, you can email <EmailLink /> or use{" "}
+              <ContactLink /> so we can try to resolve it. You may also
+              contact a consumer protection authority or bring a claim
+              before a court that has jurisdiction.
             </p>
             <p>
-              Nothing in these terms excludes or limits liability for fraud, death or personal injury caused by
-              negligence, or any other liability that cannot legally be excluded or limited. Your mandatory consumer
-              rights remain unaffected.
+              Applicable law determines which courts can hear a dispute.
+              You keep any mandatory protections and rights to bring a
+              claim where you live.
             </p>
           </Section>
 
-          <Section id="law" title="12. Applicable law and resolving concerns">
+          <Section id="changes">
             <p>
-              Please contact us first through <ContactLink /> if you have a concern so we can try to resolve it. This
-              does not prevent you from contacting a consumer protection authority or bringing a claim before a court
-              that has jurisdiction.
+              We may revise these terms when our services or legal
+              obligations change. We’ll update the date above and post
+              the current version at{" "}
+              <a href="https://games.desiglo.com/terms" className={linkStyle}>
+                games.desiglo.com/terms
+              </a>.
             </p>
-            <p>Nothing here requires you to give up mandatory rights to bring a claim in your home jurisdiction.</p>
+            <p>
+              For material changes, we’ll give appropriate notice and
+              seek your agreement where required by law. Changes won’t
+              take away rights you already have for earlier purchases.
+            </p>
           </Section>
 
-          <Section id="changes" title="13. Changes to these terms">
-            <p>
-              We may update these terms as our services develop or legal requirements change. The latest version will
-              be available at <B>https://games.desiglo.com/terms</B>.
-            </p>
-            <p>
-              We will update the date at the top. For material changes, we will provide appropriate notice and seek
-              agreement where required by law.
-            </p>
-            <p>Changes will not retrospectively remove rights you already have in relation to an earlier purchase.</p>
-          </Section>
+          <Section id="contact">
+            <p>Get help with your game, a purchase or these terms.</p>
 
-          <Section id="contact" title="14. Contact us">
-            <p>For support or questions about these terms:</p>
             <div className="rounded-[1.25rem] border border-(--line) bg-(--surface) p-6">
               <dl className="space-y-3">
-                {[
-                  ["Operator", <>{PUBLISHER}, operating as Desiglo Games</>],
-                  ["Contact", <ContactLink>Desiglo contact form</ContactLink>],
-                  [
-                    "Website",
-                    <a href="https://games.desiglo.com" className="text-(--accent) underline-offset-4 hover:underline">
+                <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
+                    Operator
+                  </dt>
+                  <dd>{PUBLISHER}, operating as Desiglo Games</dd>
+                </div>
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
+                    Email
+                  </dt>
+                  <dd className="min-w-0"><EmailLink /></dd>
+                </div>
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
+                    Deletion
+                  </dt>
+                  <dd className="min-w-0">
+                    <ContactLink deletion>Request data deletion</ContactLink>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">
+                    Website
+                  </dt>
+                  <dd className="min-w-0">
+                    <a
+                      href="https://games.desiglo.com"
+                      className={linkStyle}
+                    >
                       https://games.desiglo.com
-                    </a>,
-                  ],
-                ].map(([label, value]) => (
-                  <div key={label as string} className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                    <dt className="w-28 shrink-0 text-sm font-semibold text-(--ink)">{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
+                    </a>
+                  </dd>
+                </div>
               </dl>
+
               <a
                 href={CONTACT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-(--accent) px-6 py-3 text-sm font-semibold text-white transition hover:bg-(--accent-hover)"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
               >
-                Open the contact form <ArrowUpRight size={16} />
+                Open the contact form
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </Section>

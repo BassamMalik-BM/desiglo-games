@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Bug, Lightbulb, LayoutGrid, MessageCircle, Palette, Trophy } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Bug, Lightbulb, LayoutGrid, MessageCircle, Palette, Trophy } from "lucide-react";
 import GameCover from "../components/GameCover";
 import { featuredGame } from "../data/games";
 
-const CONTACT_URL = "https://desiglo.com/contact";
+const CONTACT_EMAIL = "contact@desiglo.com";
 
-const reveal = (delay = 0) => ({
+const entrance = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.25 },
@@ -15,14 +15,17 @@ const reveal = (delay = 0) => ({
 });
 
 const highlights = [
-  { icon: LayoutGrid, label: "Three board sizes" },
+  { icon: LayoutGrid, label: "6×6, 8×8 and 10×10" },
   { icon: Palette, label: "Themes & block styles" },
-  { icon: Trophy, label: "Relaxed or best-score runs" },
+  { icon: Trophy, label: "Global and country rankings" },
 ];
 
 export default function About() {
+  const reducedMotion = useReducedMotion();
+  const reveal = (delay = 0) => reducedMotion ? {} : entrance(delay);
+
   useEffect(() => {
-    document.title = "About Us — Desiglo Games";
+    document.title = "About - Desiglo Games";
   }, []);
 
   return (
@@ -32,7 +35,7 @@ export default function About() {
         <motion.span {...reveal()} className="eyebrow">About Us</motion.span>
         <motion.h1
           {...reveal(0.06)}
-          className="mt-5 max-w-3xl text-[clamp(2.6rem,6vw,4.6rem)] font-semibold leading-[1] tracking-[-0.05em]"
+          className="mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.6rem)] font-semibold leading-[1] tracking-[-0.05em]"
         >
           Small breaks.
           <br />
@@ -41,13 +44,14 @@ export default function About() {
 
         <div className="mt-10 grid gap-8 text-[17px] leading-8 text-(--muted) md:grid-cols-2 md:gap-12">
           <motion.p {...reveal(0.12)}>
-            At Desiglo Games, we create games that are easy to pick up and satisfying to play. Whether you have a few
-            spare minutes or want to beat your best score, we want to make that time enjoyable.
+            Desiglo Games is an independent game studio founded by{" "}
+            <strong className="text-(--ink)">Bassam Malik</strong>. We make puzzles you can pick up
+            for a few minutes and come back to when you’re ready to beat your best score.
           </motion.p>
           <motion.p {...reveal(0.18)}>
-            We’re an independent game studio founded by <strong className="text-(--ink)">Bassam Malik</strong>, with a
-            focus on colorful visuals, simple controls, and thoughtful details. We care about how a game feels—from
-            placing your first piece to finally clearing that tricky board.
+            Our favourite moments are small ones. A piece fits the last gap on a crowded board.
+            One move clears three lines. In Glass Blast, we want every piece you place to feel as good as
+            the moment the glass breaks.
           </motion.p>
         </div>
       </section>
@@ -58,28 +62,31 @@ export default function About() {
           {...reveal()}
           className="grid overflow-hidden rounded-[32px] border border-(--line) bg-(--surface) lg:grid-cols-2"
         >
-          <div className="aspect-[4/3] lg:aspect-auto lg:min-h-[440px]">
-            <GameCover game={featuredGame} />
+          <div className="relative aspect-[4/3] min-w-0 lg:aspect-auto lg:min-h-[440px]">
+            <div className="absolute inset-0 grid place-items-stretch overflow-hidden">
+              <GameCover game={featuredGame} />
+            </div>
           </div>
-          <div className="flex flex-col justify-center p-8 md:p-12">
+          <div className="flex min-w-0 flex-col justify-center p-6 md:p-10 xl:p-12">
             <span className="eyebrow">Meet {featuredGame.title.split(":")[0]}</span>
             <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
               {featuredGame.title}
             </h2>
             <p className="mt-4 leading-7 text-(--muted)">
-              {featuredGame.title} brings our love of color and puzzles together.
+              Drag pieces onto the board to clear full rows and columns. Leave room for the next shape,
+              or use a hammer, lightning, rockets or a bomb to open up space.
             </p>
             <p className="mt-3 leading-7 text-(--muted)">
-              Choose from three board sizes, find your favorite themes and block styles, and play your way. Enjoy a
-              relaxed round or challenge yourself to set a new personal best.
+              Earn points on Glass Road to unlock new looks for your board and profile.
+              During a Blast Pass season, the same rounds also count towards seasonal rewards.
             </p>
-            <ul className="mt-6 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
               {highlights.map((h) => (
                 <li
                   key={h.label}
                   className="flex items-center gap-2.5 rounded-xl border border-(--line) bg-(--surface-strong) px-3 py-2.5 text-sm"
                 >
-                  <h.icon size={16} className="shrink-0 text-(--accent)" />
+                  <h.icon size={16} aria-hidden="true" className="shrink-0 text-(--accent)" />
                   {h.label}
                 </li>
               ))}
@@ -88,30 +95,32 @@ export default function About() {
               to={`/games/${featuredGame.slug}`}
               className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-(--ink) px-6 py-3.5 text-sm font-semibold text-(--page) transition hover:opacity-90"
             >
-              View the game <ArrowRight size={16} />
+              View the game <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </motion.div>
       </section>
 
-      {/* Built with care */}
+      {/* Guest play and optional cloud saves */}
       <section className="g-container pb-16 md:pb-24">
         <div className="grid gap-10 border-t border-(--line) pt-14 md:grid-cols-[1fr_1.2fr] md:gap-16">
           <motion.h2
             {...reveal()}
             className="text-[clamp(1.9rem,3.4vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
           >
-            Built with care,
+            Play as a guest.
             <br />
-            <span className="text-(--muted)">improved with feedback.</span>
+            <span className="text-(--muted)">Take your progress with you.</span>
           </motion.h2>
           <div className="space-y-5 text-[17px] leading-8 text-(--muted)">
             <motion.p {...reveal(0.08)}>
-              We believe a good game keeps getting better. That means listening to players, fixing frustrating
-              problems, and making improvements that matter.
+              You can play without signing in with Google. When you’re online, your scores can appear on
+              global and country leaderboards. Pick a nickname you’re happy to share.
             </motion.p>
             <motion.p {...reveal(0.14)}>
-              As our collection grows, our aim stays the same: make games that you enjoy opening again.
+              Switching phones? Open <strong className="text-(--ink)">Settings → Save your progress</strong>{" "}
+              in Glass Blast to connect Google. Save before switching, then use the same Google account to
+              restore your game on your new phone.
             </motion.p>
           </div>
         </div>
@@ -121,29 +130,34 @@ export default function About() {
       <section className="g-container pb-24">
         <motion.div
           {...reveal()}
-          className="relative overflow-hidden rounded-[32px] border border-(--line) bg-[linear-gradient(135deg,var(--surface),var(--surface-strong))] p-8 md:p-14"
+          className="relative overflow-hidden rounded-[32px] border border-(--line) bg-[linear-gradient(135deg,var(--surface),var(--surface-strong))] p-6 md:p-12"
         >
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-(--accent) opacity-20 blur-3xl" />
-          <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="flex gap-2 text-(--accent)">
+              <div className="flex gap-2 text-(--accent)" aria-hidden="true">
                 <Lightbulb size={20} />
                 <Bug size={20} />
                 <MessageCircle size={20} />
               </div>
               <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] md:text-3xl">Get in touch</h2>
               <p className="mt-3 max-w-lg leading-7 text-(--muted)">
-                Have an idea, found a bug, or want to share your experience? We’d love to hear from you.
+                Have a suggestion, found a bug or need help with a purchase?
+                Send a support request or email{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere]"
+                >
+                  {CONTACT_EMAIL}
+                </a>.
               </p>
             </div>
-            <a
-              href={CONTACT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-(--accent) px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_var(--accent)] transition hover:bg-(--accent-hover)"
+            <Link
+              to="/contact#contact-form"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-800"
             >
-              Open the contact form <ArrowUpRight size={16} />
-            </a>
+              Open support form <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </motion.div>
       </section>
