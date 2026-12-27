@@ -32,7 +32,7 @@ export const games: Game[] = [
     tagline: "Drop glass blocks. Clear lines. Chase the high score.",
     description:
       "A calm, satisfying block puzzle made of glass. Place pieces on the board, complete full rows or columns to shatter them, and keep the board clear for as long as you can. Easy to pick up, hard to put down.",
-    platforms: ["Browser", "Mobile friendly"],
+    platforms: ["Android", "Google Play"],
     howToPlay: [
       "Drag a block from the tray onto the board.",
       "Fill a full row or column to clear it.",
@@ -40,10 +40,10 @@ export const games: Game[] = [
       "The game ends when none of your blocks fit on the board.",
     ],
     controls: [
-      { action: "Move a block", input: "Drag with mouse or finger" },
+      { action: "Move a block", input: "Drag with your finger" },
       { action: "Place a block", input: "Release on the board" },
     ],
-    // playUrl: "https://…",  ← add this when the game is live
+    playUrl: "https://play.google.com/store/apps/details?id=desiglogames.glassblast",
     cover: "glass-blast",
     featured: true,
   },

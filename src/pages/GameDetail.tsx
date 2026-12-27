@@ -53,7 +53,8 @@ export default function GameDetail() {
                   href={game.playUrl}
                   className="inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-8 py-4 text-base font-semibold text-white shadow-[0_12px_36px_-10px_var(--accent)] transition hover:bg-[var(--accent-hover)]"
                 >
-                  <Play size={18} fill="currentColor" /> Play now
+                  <Play size={18} fill="currentColor" />
+                  {game.playUrl.startsWith("https://play.google.com/") ? "Get it on Google Play" : "Play now"}
                 </a>
               ) : (
                 <div className="flex flex-col items-start gap-3">
