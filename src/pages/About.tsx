@@ -35,7 +35,7 @@ export default function About() {
         <motion.span {...reveal()} className="eyebrow">About Us</motion.span>
         <motion.h1
           {...reveal(0.06)}
-          className="mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.6rem)] font-semibold leading-[1] tracking-[-0.05em]"
+          className="mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.6rem)] font-semibold leading-none tracking-tighter"
         >
           Small breaks.
           <br />
@@ -60,9 +60,9 @@ export default function About() {
       <section className="g-container pb-16 md:pb-24">
         <motion.div
           {...reveal()}
-          className="grid overflow-hidden rounded-[32px] border border-(--line) bg-(--surface) lg:grid-cols-2"
+          className="grid overflow-hidden rounded-4xl border border-(--line) bg-(--surface) lg:grid-cols-2"
         >
-          <div className="relative aspect-[4/3] min-w-0 lg:aspect-auto lg:min-h-[440px]">
+          <div className="relative aspect-4/3 min-w-0 lg:aspect-auto lg:min-h-110">
             <div className="absolute inset-0 grid place-items-stretch overflow-hidden">
               <GameCover game={featuredGame} />
             </div>
@@ -130,7 +130,7 @@ export default function About() {
       <section className="g-container pb-24">
         <motion.div
           {...reveal()}
-          className="relative overflow-hidden rounded-[32px] border border-(--line) bg-[linear-gradient(135deg,var(--surface),var(--surface-strong))] p-6 md:p-12"
+          className="relative overflow-hidden rounded-4xl border border-(--line) bg-[linear-gradient(135deg,var(--surface),var(--surface-strong))] p-6 md:p-12"
         >
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-(--accent) opacity-20 blur-3xl" />
           <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
@@ -146,7 +146,7 @@ export default function About() {
                 Send a support request or email{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere]"
+                  className="font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 wrap-anywhere"
                 >
                   {CONTACT_EMAIL}
                 </a>.

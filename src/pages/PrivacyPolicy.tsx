@@ -3,10 +3,11 @@ import { ArrowUpRight } from "lucide-react";
 
 const CONTACT_URL = "https://games.desiglo.com/contact";
 const PUBLISHER = "Bassam Malik";
+const UNITY_PRIVACY_URL = "https://unity.com/legal/game-player-and-app-user-privacy-policy";
 
 const CONTACT_EMAIL = "contact@desiglo.com";
 const linkStyle =
-  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere] hover:decoration-current";
+  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 wrap-anywhere hover:decoration-current";
 
 function EmailLink() {
   return (
@@ -133,7 +134,7 @@ export default function PrivacyPolicy() {
           Privacy <span className="text-gradient">Policy</span>
         </h1>
         <p className="mt-4 text-sm text-(--muted)">
-          Last updated <time dateTime="2026-12-22">22 December 2026</time>
+          Last updated <time dateTime="2026-12-28">28 December 2026</time>
         </p>
 
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
@@ -146,8 +147,14 @@ export default function PrivacyPolicy() {
           <p>
             You can play Glass Blast without signing in with Google. When
             you’re online, the game can create a guest profile and post
-            your scores to public leaderboards. Game analytics is optional
-            and off by default in the public Android version.
+            your scores to public leaderboards.
+          </p>
+          <p>
+            Game analytics is optional and off by default on Android.
+            Glass Blast requests non-personalised ads through Google AdMob.
+            Starting with version 1.0.37, Unity Ads can also help deliver
+            ads to eligible players. Turning off game analytics doesn’t
+            turn off ads or ad measurement.
           </p>
           <p>
             For privacy questions, email <EmailLink /> or use <ContactLink />.
@@ -184,9 +191,11 @@ export default function PrivacyPolicy() {
             <Sub title="Progress on your device">
               <p>
                 Our games can store progress, scores, coins, rewards, unlocked
-                items, sound settings and appearance choices on your device
-                so you can continue playing. The online features below
-                describe Glass Blast. Other games may offer different features.
+                items and appearance choices on your device so you can
+                continue playing. Glass Blast also saves your music and
+                sound effects volume settings on your device. The online
+                features below describe Glass Blast. Other games may offer
+                different features.
               </p>
             </Sub>
 
@@ -229,10 +238,11 @@ export default function PrivacyPolicy() {
               <p>
                 A linked profile can save progress automatically to
                 Supabase and restore it on another device. A save can include
-                scores, settings, profile choices, coins, abilities, rewards,
-                unlocked items, season progress and purchase flags. Your age
-                choice, analytics preference, sign-in credentials and raw
-                purchase tokens stay out of this gameplay save.
+                scores, appearance and profile choices, coins, abilities,
+                rewards, unlocked items, season progress and purchase flags.
+                The gameplay save excludes your age choice, analytics
+                preference, volume settings, review prompt history, sign-in
+                credentials and raw purchase tokens.
               </p>
             </Sub>
 
@@ -311,7 +321,8 @@ export default function PrivacyPolicy() {
             <List
               items={[
                 "Supabase hosts authentication, player profiles, rankings, cloud saves, purchase verification and reviewer access services.",
-                "Google provides sign-in, Google Play Billing, AdMob advertising and optional Google Analytics for Firebase.",
+                "Google provides sign-in, Google Play purchases and reviews, AdMob advertising, ad privacy forms and optional Google Analytics for Firebase.",
+                "Unity Ads can help select, deliver and measure ads through Google AdMob on Android. Section 5 explains what Unity may receive.",
                 "Our website host, Formspree and email providers help deliver the website and handle support requests.",
               ]}
             />
@@ -320,6 +331,9 @@ export default function PrivacyPolicy() {
               See{" "}
               <a className={linkStyle} href="https://policies.google.com/privacy">
                 Google’s Privacy Policy
+              </a>,{" "}
+              <a className={linkStyle} href={UNITY_PRIVACY_URL}>
+                Unity’s privacy policy for players
               </a>{" "}
               and{" "}
               <a className={linkStyle} href="https://supabase.com/privacy">
@@ -334,9 +348,9 @@ export default function PrivacyPolicy() {
           <Section id="ad-choices">
             <Sub title="Optional game analytics">
               <p>
-                In the public Android version of Glass Blast, analytics
-                stays off until a player who selected 18 or over enables
-                it. You can change your choice at any time in{" "}
+                In the public Android version of Glass Blast, game analytics
+                is off by default. If you selected an age of 18 or older,
+                you can turn it on or off in{" "}
                 <strong className="text-(--ink)">
                   Settings → Privacy Choices → Game analytics
                 </strong>
@@ -345,10 +359,10 @@ export default function PrivacyPolicy() {
               <p>
                 When enabled, Google Analytics for Firebase receives screen
                 views, round starts and endings, board size, scores, play
-                time and details about rewards you claim. Google can also
-                process session events, app and device information, an
-                identifier for this app installation and approximate
-                location inferred from your IP address.
+                time and details about rewards you claim. Google may also
+                collect session and purchase events, app and device
+                information, an identifier for this app installation and
+                approximate location inferred from your IP address.
               </p>
               <p>
                 We use these reports to see how people play and improve
@@ -360,42 +374,77 @@ export default function PrivacyPolicy() {
                 </a>.
               </p>
               <p>
-                Turning analytics off stops future collection on that
-                device and resets local analytics data. It doesn’t erase
-                information already sent to Google. Leaderboards, cloud
-                saves, purchases and advertising work independently of
-                this switch.
+                Turning Game analytics off stops future game analytics
+                collection on this device and resets local analytics data.
+                It doesn’t erase information already sent to Google.
+                Leaderboards, cloud saves, purchases and ad measurement
+                work independently of this switch.
               </p>
             </Sub>
 
             <Sub title="Advertising and rewarded ads">
               <p>
-                Glass Blast uses Google AdMob for banner ads and optional
-                rewarded ads. The game shows the reward before you choose
-                to watch. We request non-personalised ads with a General
-                content rating for all players.
+                Glass Blast uses Google AdMob for banners and optional
+                rewarded videos. The game shows you the reward before you
+                decide whether to watch. We request non-personalised ads
+                with a General content rating for all players. Ad providers
+                still need some information to deliver and measure ads,
+                diagnose problems and prevent fraud.
               </p>
               <p>
-                To show and measure ads, diagnose problems and prevent
-                fraud, Google may process your IP address, approximate
-                location, app and device identifiers, and any available
-                advertising identifier. Google can also process app launches,
-                ad taps, video views and diagnostic data such as crash
-                reports. What’s available depends on your device, region and
-                privacy settings. See{" "}
+                <strong className="text-(--ink)">Google AdMob.</strong>{" "}
+                Google may collect and share your IP address, approximate
+                location, app launches, ad taps, video views and diagnostics
+                such as crash reports. It may also process device and
+                account identifiers, including an App Set ID and an
+                advertising ID where available. What’s available depends
+                on your device, region and privacy settings. See{" "}
                 <a className={linkStyle} href="https://developers.google.com/admob/android/privacy/play-data-disclosure">
                   Google’s AdMob data disclosures
                 </a>.
               </p>
               <p>
-                Where required, the game asks for privacy choices before
-                requesting ads. To review them, open{" "}
+                <strong className="text-(--ink)">Unity Ads.</strong>{" "}
+                Glass Blast 1.0.37 for Android includes Unity’s advertising
+                software. For eligible adults, it can start when AdMob
+                prepares ads, even if another provider shows the ad. When
+                enabled, Unity can bid to show an ad through AdMob. We ask
+                Unity to avoid targeting ads based on your behaviour.
+              </p>
+              <p>
+                Depending on the features in use and your privacy settings,
+                Unity may collect and share your IP address, approximate
+                location, user and device identifiers, app usage times,
+                ad views and taps, purchase history and diagnostic data.
+                Unity and its partners may use this information to deliver
+                and measure ads, operate and improve their services,
+                prevent fraud, protect security and meet legal obligations.
+                See{" "}
+                <a className={linkStyle} href={UNITY_PRIVACY_URL}>
+                  how Unity handles player information
+                </a>.
+              </p>
+            </Sub>
+
+            <Sub title="Your ad privacy choices">
+              <p>
+                Before requesting ads, Glass Blast checks with Google’s
+                consent service. It shows a form when Google reports that
+                one is required and available. The game waits for Google’s
+                service to allow ad requests. If you selected an age of
+                18 or older, you can review available options in{" "}
                 <strong className="text-(--ink)">
                   Settings → Privacy Choices → Ad privacy choices
                 </strong>
-                . Google’s form depends on your region and age settings,
-                and may be unavailable. Your device may also provide
-                controls for its advertising identifier.
+                . The options depend on your region and device. See{" "}
+                <a className={linkStyle} href="#children">
+                  how we handle younger players and unknown ages
+                </a>.
+              </p>
+              <p>
+                If a Unity ad displays a Data Privacy icon, you can open
+                it to see the controls Unity offers for your device.
+                Android may also let you manage your advertising ID.
               </p>
             </Sub>
           </Section>
@@ -434,14 +483,15 @@ export default function PrivacyPolicy() {
                 end.
               </p>
             </Sub>
-            <Sub title="Analytics, service logs and backups">
+            <Sub title="Analytics, advertising, service logs and backups">
               <p>
                 Retention of user and event data in Google Analytics
                 depends on our property’s retention settings. Aggregated
-                reports may last longer. Google Play, advertising services
-                and hosting providers apply their own policies to the
-                records they control. Copies in backups may remain until
-                those backups expire.
+                reports may last longer. Google Play, AdMob, Unity Ads and
+                our hosting providers set retention periods for records
+                they control. For example, Unity may keep some identifiers
+                and IP addresses for billing, fraud prevention and security.
+                Copies in backups may remain until those backups expire.
               </p>
             </Sub>
             <Sub title="Reviewer checks">
@@ -512,7 +562,11 @@ export default function PrivacyPolicy() {
                 Google Play’s own order history intact. To remove data
                 held only on your device, clear the game’s app storage.
                 For data a provider controls independently, you may also
-                need to use its privacy controls.
+                need to use its privacy controls. For Unity Ads, see the
+                access and deletion options in{" "}
+                <a className={linkStyle} href={UNITY_PRIVACY_URL}>
+                  Unity’s privacy policy for players
+                </a>.
               </p>
             </Sub>
 
@@ -535,14 +589,23 @@ export default function PrivacyPolicy() {
               local storage is unavailable, the choice lasts for the
               current session. We don’t ask for your date of birth.
               The game uses the choice to set advertising protections
-              and determine whether analytics is available.
+              and determine whether optional game analytics and automatic
+              review prompts are available.
             </p>
             <p>
               For players under 18, those who select “Prefer not to say”
-              and those whose age is unknown, analytics stays off. The
-              game requests child-directed and under-age-of-consent
-              treatment from AdMob and skips the ad privacy form. Google
-              may still process data to deliver ads and prevent fraud.
+              and those whose age is unknown, game analytics stays off and
+              the game won’t automatically request a review. We flag these
+              players as under the age of consent for Google’s consent
+              service and request child-directed treatment for ads.
+              Glass Blast also disables the automatic start of third-party
+              ad providers such as Unity during AdMob setup for these players.
+            </p>
+            <p>
+              These protections apply automatically. The Ad privacy choices
+              button is hidden for these players. Google may still process
+              information to check consent requirements, show suitable ads
+              and prevent fraud.
             </p>
             <p>
               Guest profiles, public rankings and name checks can still
@@ -577,7 +640,8 @@ export default function PrivacyPolicy() {
               items={[
                 "Profile lets you change your public display name, avatar or frame and copy your Player ID.",
                 "Settings → Save your progress lets you connect Google or restore a linked save.",
-                "Settings → Privacy Choices contains Game analytics and Ad privacy choices, where available.",
+                "Settings → Privacy Choices shows the game analytics setting and any available ad privacy options.",
+                "Settings → Share game opens your device’s sharing menu with a game link. The service you choose handles anything you send.",
                 "Settings → Contact us opens support for account and data deletion requests.",
               ]}
             />
@@ -585,6 +649,25 @@ export default function PrivacyPolicy() {
               Glass Blast doesn’t request access to your contacts,
               microphone, photos or precise GPS location.
             </p>
+            <Sub title="Optional ratings and reviews">
+              <p>
+                If you selected an age of 18 or older, Glass Blast may ask
+                Google Play to show a review prompt after five completed
+                matches. The game keeps a count on this device, then records
+                that it tried to show the prompt. Google Play decides whether
+                it appears. You can dismiss it without affecting gameplay
+                or rewards.
+              </p>
+              <p>
+                You can also open Settings → Rate on Google Play. If you
+                submit a rating or review, Google Play handles it. Other
+                people can see reviews of the public version of Glass Blast
+                on Google Play. You can{" "}
+                <a className={linkStyle} href="https://support.google.com/googleplay/answer/4346705?hl=en">
+                  edit or delete a review in Google Play
+                </a>.
+              </p>
+            </Sub>
           </Section>
 
           <Section id="changes">

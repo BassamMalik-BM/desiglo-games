@@ -242,7 +242,7 @@ export default function Layout() {
               For game support, email{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere]"
+                className="font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 wrap-anywhere"
               >
                 {CONTACT_EMAIL}
               </a>.

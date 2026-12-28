@@ -7,7 +7,7 @@ const PUBLISHER = "Bassam Malik";
 
 const CONTACT_EMAIL = "contact@desiglo.com";
 const linkStyle =
-  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 [overflow-wrap:anywhere] hover:decoration-current";
+  "font-medium text-(--ink) underline decoration-(--accent) underline-offset-4 wrap-anywhere hover:decoration-current";
 
 function EmailLink() {
   return (
@@ -136,7 +136,7 @@ export default function Terms() {
           Terms and <span className="text-gradient">Conditions</span>
         </h1>
         <p className="mt-4 text-sm text-(--muted)">
-          Last updated <time dateTime="2026-12-22">22 December 2026</time>
+          Last updated <time dateTime="2026-12-28">28 December 2026</time>
         </p>
 
         <div className="mt-6 space-y-4 text-[1.0625rem] leading-8 text-(--muted)">
@@ -405,21 +405,38 @@ export default function Terms() {
           <Section id="ads">
             <p>
               Glass Blast uses Google AdMob for banner ads and optional
-              rewarded ads. Availability depends on your connection,
-              region, privacy settings and the ad provider.
+              rewarded videos. Starting with version 1.0.37 on Android,
+              we can also use Unity Ads through AdMob to show ads to
+              eligible adults.
             </p>
             <p>
-              Before you choose to watch a rewarded ad, the game shows
-              what you can earn and the action required. You can decline
-              and continue playing without that extra reward. We deliver
-              the reward when you complete the required action.
+              Ad availability depends on your connection, region, age
+              settings, privacy choices and whether a provider has an ad
+              to show. If the button says “Ad unavailable”, you can keep
+              playing and try again later.
             </p>
-            <p>
-              A connection problem or interrupted ad can affect delivery.
-              If you completed an ad and the reward is missing, use{" "}
-              <ContactLink /> and tell us the reward and roughly when
-              you watched. We’ll investigate.
-            </p>
+            <Sub title="How rewarded videos work">
+              <p>
+                Before each video, the game shows what you can earn and
+                what you need to do. If an unlock takes several videos,
+                the game shows how many you need and your progress. You
+                choose whether to watch each one.
+              </p>
+              <p>
+                You can decline and keep playing. For example, you can
+                claim your regular daily gift without watching an ad.
+                Completing the optional video doubles that gift.
+              </p>
+              <p>
+                We grant the reward when you complete the action shown.
+                If you close a video before earning the reward, it may
+                not count towards an unlock or earn the extra item.
+                If you completed the action but your reward or progress
+                is missing, use <ContactLink /> and tell us what you
+                expected to receive and roughly when you watched.
+                We’ll investigate.
+              </p>
+            </Sub>
             <p>
               Showing an ad doesn’t mean we endorse the advertiser or
               its products. The advertiser’s terms apply to any purchases
@@ -486,16 +503,47 @@ export default function Terms() {
               Google sign-in, Supabase cloud saves, public rankings,
               purchases, ads and optional Google Analytics for Firebase.
             </p>
-            <p>
-              Agreeing to these terms leaves your privacy choices unchanged.
-              In the public Android version of Glass Blast, game analytics
-              is off by default. Players aged 18 or over can turn it on
-              or off in{" "}
-              <strong className="text-(--ink)">Settings → Privacy Choices</strong>.
-              Advertising controls are separate and depend on your age
-              settings and region. Scores can still sync when analytics
-              is off.
-            </p>
+            <Sub title="Analytics and ad choices">
+              <p>
+                Agreeing to these terms leaves your privacy choices unchanged.
+                Game analytics is off by default in the public Android
+                version of Glass Blast. If you selected an age of 18 or
+                older, you can turn it on or off in{" "}
+                <strong className="text-(--ink)">Settings → Privacy Choices</strong>.
+                The same menu shows the ad privacy options available to
+                you. Turning off game analytics doesn’t
+                stop score syncing, advertising or ad measurement.
+              </p>
+              <p>
+                We request non-personalised ads for all players. For players
+                under 18, those who choose “Prefer not to say” and those
+                whose age is unknown, we keep game analytics off and request
+                child-directed treatment for ads. See{" "}
+                <Link to="/privacy#ad-choices" className={linkStyle}>
+                  how our advertising partners use information
+                </Link>{" "}
+                and{" "}
+                <Link to="/privacy#children" className={linkStyle}>
+                  how we protect younger players
+                </Link>.
+              </p>
+            </Sub>
+
+            <Sub title="Optional Google Play reviews">
+              <p>
+                If you selected an age of 18 or older, Glass Blast may ask
+                Google Play to show a review prompt after five completed
+                matches. Google Play decides whether it appears. You can
+                dismiss it and keep playing. You can also use
+                Settings → Rate on Google Play to visit the store listing.
+              </p>
+              <p>
+                Your decision to leave a review and the rating you give
+                have no effect on your progress, rewards or access to the
+                game. Reviews of the public version can be seen by other
+                people on Google Play.
+              </p>
+            </Sub>
             <Sub title="Deleting your account and associated data">
               <p>
                 You can stop playing at any time. Uninstalling the game
